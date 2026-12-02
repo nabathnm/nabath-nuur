@@ -1,9 +1,10 @@
 "use client";
 
+import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
 import { BouncingText } from "@/components/ui/bouncing-text";
 import { useTools } from "@/hooks/useTools";
 import type { Tool } from "@/models/tool";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Cpu } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import cat2Img from "../sticker/cat2.png";
@@ -25,8 +26,6 @@ const SEPARATORS: Separator[] = [
   { type: "dot",   value: "●" },
   { type: "glyph", value: "✧" },
 ];
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /* =====================================================
    SEEDED SHUFFLE — Mulberry32 PRNG, deterministic
@@ -284,26 +283,21 @@ export default function Tools() {
   const paused = !isVisible;
 
   return (
-    <section
+    <Section
       id="tools"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full select-none flex-col justify-between overflow-hidden bg-[#2E3440] pt-10 text-white sm:py-10 lg:py-10"
+      overflow="hidden"
+      className="flex min-h-screen select-none flex-col justify-between bg-[#2E3440] pt-[var(--section-header-top)] sm:pb-10 lg:pb-10"
     >
       {/* ── Header ── */}
-      <div className="relative z-10 mx-auto mb-8 flex w-full max-w-[1600px] items-center justify-between px-6 md:px-8 lg:px-16">
-        <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-white/30" />
-          <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">
-            Tools
-          </span>
-        </div>
-        <span className="text-[10px] uppercase tracking-[0.3em] text-white/25">
-          ({pad(tools.length)}) Selected
-        </span>
-      </div>
+      <SectionMiniHeader
+        label="Tools"
+        count={tools.length}
+        className="relative z-10 mb-8"
+      />
 
       {/* ── Title ── */}
-      <div className="relative z-10 mx-auto mb-0 w-full max-w-[1600px] px-6 pt-4 text-3xl font-bold leading-[1.12] text-white md:px-8 md:text-5xl lg:px-16 lg:text-[4.6rem]">
+      <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4.6rem]">
         <div className="max-w-[75%] md:max-w-[70%]">
           <BouncingText intensity="subtle" duration={0.80} stagger={0.055} tempo="varied" className="w-240">
             Technologies used across
@@ -314,7 +308,7 @@ export default function Tools() {
         </div>
 
         {/* Absolute Cat 2 di sebelah kanan title */}
-        <motion.div
+        <m.div
           animate={
             reduceMotion
               ? undefined
@@ -328,7 +322,7 @@ export default function Tools() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="pointer-events-none absolute right-4 sm:right-8 md:right-12 lg:right-16 top-1/2 -translate-y-1/2 select-none z-20"
+          className="pointer-events-none absolute right-[var(--section-px)] top-1/2 -translate-y-1/2 select-none z-20"
         >
           <img
             src={cat2Img}
@@ -336,12 +330,13 @@ export default function Tools() {
             draggable={false}
             className="w-20 sm:w-28 md:w-36 lg:w-48 xl:w-56 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:scale-105 pointer-events-auto"
           />
-        </motion.div>
-      </div>
+        </m.div>
+      </Container>
 
-      {/* ── Marquee stage ── */}
-      <div
-        className="relative z-10 my-auto flex w-full flex-col gap-1 overflow-hidden pb-2 pt-0 sm:gap-2"
+      {/* ── Marquee stage (full-bleed) ── */}
+      <Container
+        variant="full"
+        className="relative z-10 my-auto flex flex-col gap-1 overflow-hidden pb-2 pt-0 sm:gap-2"
         style={{
           // PERF: Fade edges via mask (GPU-composited, no paint cost)
           maskImage:
@@ -373,7 +368,7 @@ export default function Tools() {
             ))}
           </>
         )}
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

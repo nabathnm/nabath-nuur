@@ -1,6 +1,6 @@
 import Ufo from "@/components/svg/Ufo"
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -87,7 +87,7 @@ export default function UfoCursor() {
   if (reduceMotion || isTouchDevice) return null
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       style={{
         x: smoothX,
@@ -106,7 +106,7 @@ export default function UfoCursor() {
       className="pointer-events-none fixed top-0 left-0 z-40 hidden select-none md:block will-change-transform"
     >
       {/* Container dengan animasi melayang (ambient floating bob) */}
-      <motion.div
+      <m.div
         animate={{
           y: [-3, 3, -3],
           rotate: [-1, 1, -1],
@@ -129,8 +129,8 @@ export default function UfoCursor() {
 
         {/* Vektor UFO */}
         <Ufo className="h-auto w-18 drop-shadow-[0_4px_16px_rgba(136,192,208,0.22)]" />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   )
 }
 

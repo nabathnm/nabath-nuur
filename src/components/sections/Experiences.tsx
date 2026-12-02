@@ -1,10 +1,11 @@
+import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useExperiences } from "@/hooks/useExperiences";
 import { useLenis } from "@/lib/lenis";
 import type { Experience } from "@/models/experience";
 import {
     easeInOut,
-    motion,
+    m,
     useMotionValueEvent,
     useReducedMotion,
     useScroll,
@@ -322,7 +323,7 @@ function StackCard({
     const artType = getArtType(experience.role, index);
 
     return (
-        <motion.div
+        <m.div
             style={{ y, zIndex: config.zIndex }}
             aria-hidden={!isActive}
             className={`group absolute inset-0 flex w-full flex-col justify-between overflow-hidden rounded-[2.2rem] p-6 will-change-transform sm:p-7 lg:p-8 transition-all duration-300 ${theme.container}`}
@@ -406,7 +407,7 @@ function StackCard({
                 )}
 
             </div>
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -430,8 +431,6 @@ const EXPERIENCE_SNAP_CONFIG = {
         debounce: 250,                     // Debounce lebih santai
     },
 };
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /* =====================================================
    MAIN COMPONENT
@@ -590,10 +589,10 @@ export default function Experiences() {
         experiences.length <= 1 ? "100vh" : `${(experiences.length - 1) * 70 + 100}vh`;
 
     return (
-        <section
+        <Section
             id="experiences"
             aria-labelledby="experiences-heading"
-            className="relative overflow-x-clip bg-[#2E3440] text-white"
+            className="bg-[#2E3440]"
         >
             {/* SCROLL TRACK */}
             <div ref={trackRef} style={{ height: trackHeight }} className="relative z-10">
@@ -619,23 +618,13 @@ export default function Experiences() {
 
                 {/* STICKY STAGE */}
                 <div className="sticky top-0 flex h-dvh w-full flex-col justify-center overflow-hidden">
-                    {/* Mini header */}
-                    <div className="pointer-events-none absolute inset-x-0 top-10 z-20">
-                        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-6 md:px-8 lg:px-16">
-                            <div className="flex items-center gap-3">
-                                <span className="h-px w-8 bg-white/30" />
-                                <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">
-                                    Experiences
-                                </span>
-                            </div>
+                    <SectionMiniHeader
+                        label="Experiences"
+                        count={experiences.length}
+                        pinned
+                    />
 
-                            <span className="text-[10px] uppercase tracking-[0.3em] text-white/25">
-                                ({pad(experiences.length)}) Selected
-                            </span>
-                        </div>
-                    </div>
-
-                          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-6 text-3xl font-bold leading-[1.12] text-white md:px-8 md:text-5xl lg:px-16 lg:text-[4.6rem]">
+                          <Container className="relative z-10 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4.6rem]">
                             <div className="max-w-[75%] md:max-w-[70%]">
                               <BouncingText intensity="subtle" duration={0.82} stagger={0.055} tempo="varied" className="w-240">
                                 Professional journey and
@@ -646,7 +635,7 @@ export default function Experiences() {
                             </div>
 
                             {/* Absolute Cat 3 di sebelah kanan title */}
-                            <motion.div
+                            <m.div
                               animate={
                                 reduce
                                   ? undefined
@@ -660,7 +649,7 @@ export default function Experiences() {
                                 repeat: Infinity,
                                 ease: "easeInOut",
                               }}
-                              className="pointer-events-none absolute right-4 sm:right-8 md:right-12 lg:right-16 top-1/2 -translate-y-1/2 select-none z-20"
+                              className="pointer-events-none absolute right-[var(--section-px)] top-1/2 -translate-y-1/2 select-none z-20"
                             >
                               <img
                                 src={cat3Img}
@@ -668,13 +657,12 @@ export default function Experiences() {
                                 draggable={false}
                                 className="w-20 sm:w-28 md:w-36 lg:w-48 xl:w-56 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:scale-105 pointer-events-auto"
                               />
-                            </motion.div>
-                          </div>
+                            </m.div>
+                          </Container>
 
                           
 
-                    <div className="relative z-10 w-full px-6 md:px-8 lg:px-12">
-                        <div className="mx-auto w-full max-w-[1600px]">
+                    <Container className="relative z-10">
                             {/* MOBILE / TABLET TABS (< lg) */}
                             <div
                                 role="tablist"
@@ -731,7 +719,7 @@ export default function Experiences() {
                                                 {/* Active indicator */}
                                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center">
                                                     {active && (
-                                                        <motion.div
+                                                        <m.div
                                                             layoutId="activeExperienceIndicator"
                                                             transition={
                                                                 reduce
@@ -744,7 +732,7 @@ export default function Experiences() {
                                                             }
                                                         >
                                                             <CatHeadPointer className="h-16 w-16 drop-shadow-[0_2px_10px_rgba(136,192,208,0.2)]" />
-                                                        </motion.div>
+                                                        </m.div>
                                                     )}
                                                 </div>
 
@@ -790,10 +778,9 @@ export default function Experiences() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                    </Container>
                 </div>
             </div>
-        </section>
+        </Section>
     );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { m } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { useLenis } from "@/lib/lenis"
 import Glass from "@/components/ui/glass"
@@ -137,7 +137,7 @@ export default function Navbar() {
                   }`}
                 >
                   {isActive && (
-                    <motion.div
+                    <m.div
                       layoutId="navbar-active-pill"
                       className="absolute inset-0 rounded-full bg-white/15 border border-white/10 shadow-sm backdrop-blur-sm"
                       transition={{
@@ -184,7 +184,7 @@ export default function Navbar() {
                   }`}
                 >
                   {isActive && (
-                    <motion.div
+                    <m.div
                       layoutId="mobile-navbar-active-pill"
                       className="absolute inset-0 rounded-2xl bg-white/15 border border-white/10"
                       transition={{

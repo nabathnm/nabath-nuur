@@ -1,8 +1,9 @@
 "use client"
 
+import { Container, Section, SectionMiniHeader } from "@/components/layout/Container"
 import { useLenis } from "@/lib/lenis"
 import {
-  motion,
+  m,
   useMotionTemplate,
   useReducedMotion,
   useScroll,
@@ -94,22 +95,14 @@ const PROJECT_SNAP_CONFIG = {
 function ProjectsHeader({ count }: { count: number }) {
   return (
     <div className="relative z-10 mb-12 md:mb-16">
-      {/* Small header — tidak diubah */}
-      <div className="relative z-10 mx-auto mb-8 flex w-full max-w-[1600px] items-center justify-between px-6 md:px-8 lg:px-16">
-        <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-white/30" />
-          <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">
-            Projects
-          </span>
-        </div>
-
-        <span className="text-[10px] uppercase tracking-[0.3em] text-white/25">
-          ({pad(count)}) Selected
-        </span>
-      </div>
+      <SectionMiniHeader
+        label="Projects"
+        count={count}
+        className="relative z-10 mb-8"
+      />
 
       {/* Main Title (TextRoll - 3D Huruf Timbul) */}
-      <div className="relative mx-auto flex w-full max-w-[1600px] justify-center px-6 pt-8 md:px-8 md:pt-10 lg:px-16">
+      <Container className="relative flex justify-center pt-8 md:pt-10">
         {/* Glow aura halus di belakang judul */}
         <div
           aria-hidden="true"
@@ -119,24 +112,24 @@ function ProjectsHeader({ count }: { count: number }) {
         <h2 className="text-balance text-center text-[clamp(2.5rem,9.5vw,11rem)] font-black leading-[1.0] tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.45)] drop-shadow-[0_6px_14px_rgba(0,0,0,0.7)] drop-shadow-[0_16px_36px_rgba(0,0,0,0.8)] drop-shadow-[0_0_45px_rgba(136,192,208,0.3)]">
           <TextRoll>Selected Project</TextRoll>
         </h2>
-      </div>
+      </Container>
 
       {/* Divider: tetap tegas, tapi memudar di ujung dan ada titik aksen di tengah */}
-      <div className="relative mx-auto mt-8 w-full max-w-[1600px] px-6 md:mt-10 md:px-8 lg:px-16">
+      <Container className="relative mt-8 md:mt-10">
         <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
         <span
           aria-hidden="true"
           className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#88C0D0] shadow-[0_0_12px_#88C0D0]"
         />
-      </div>
+      </Container>
 
       {/* Subtitle */}
-      <div className="mx-auto mt-6 flex w-full max-w-[1600px] items-center justify-center px-6 text-center md:mt-8 md:px-8 lg:px-16">
+      <Container className="mt-6 flex items-center justify-center text-center md:mt-8">
         <p className="max-w-4xl text-balance text-[clamp(1rem,2.4vw,2.15rem)] font-semibold leading-snug tracking-wide text-white/70 2xl:max-w-none 2xl:whitespace-nowrap">
           A selection of projects I&apos;ve built while exploring{" "}
           <span className="text-[#88C0D0]">software engineering</span>.
         </p>
-      </div>
+      </Container>
     </div>
   )
 }
@@ -213,11 +206,11 @@ function ProjectPanel({
         className="pointer-events-none absolute -top-16 md:-top-20 lg:-top-24 inset-x-0 h-px"
       />
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col justify-center px-6 py-6 md:px-8 md:py-8 lg:px-12 lg:py-10">
+      <Container className="flex flex-col justify-center py-6 md:py-8 lg:py-10">
         <div className="relative flex flex-col gap-6 lg:block lg:min-h-[72dvh]">
           {/* Outlined index */}
 
-          <motion.span
+          <m.span
             aria-hidden="true"
             style={motionOn ? { y: numberY } : undefined}
             className={`pointer-events-none absolute -top-6 z-0 hidden select-none text-[clamp(8rem,20vw,20rem)] font-semibold leading-none text-transparent lg:block ${sideText}`}
@@ -229,11 +222,11 @@ function ProjectPanel({
             >
               {pad(index + 1)}
             </span>
-          </motion.span>
+          </m.span>
 
           {/* Title block */}
 
-          <motion.div
+          <m.div
             style={
               motionOn
                 ? {
@@ -248,14 +241,14 @@ function ProjectPanel({
             <h3 className="pt-6 wrap-break-word text-[clamp(2.5rem,6.2vw,10rem)] font-bold font-accent leading-[0.92] tracking-[0.04em] text-primary [text-shadow:0_2px_40px_rgba(46,52,64,0.55)]">
               {project.title}
             </h3>
-          </motion.div>
+          </m.div>
 
           {/* Subtle Ambient Back-Glow (Ref: Divider Card aesthetic) */}
           <div
             className={`pointer-events-none absolute z-0 rounded-[2.5rem] bg-gradient-to-br ${theme.backglow} blur-3xl opacity-60 transition-opacity duration-500 hidden sm:block lg:bottom-6 lg:h-[92%] lg:w-[70%] ${sideImage}`}
           />
 
-          <motion.div
+          <m.div
             style={motionOn ? { clipPath, scale: cardScale } : undefined}
             className={`group/card relative z-10 aspect-[4/5] w-full overflow-hidden rounded-[2rem] border ${theme.border} bg-gradient-to-br from-[#3B4252] to-[#2E3440] ${theme.shadow} transition-[border-color,box-shadow] duration-500 sm:aspect-[16/10] lg:absolute lg:bottom-10 lg:aspect-auto lg:h-[88%] lg:w-[68%] ${sideImage}`}
           >
@@ -266,7 +259,7 @@ function ProjectPanel({
             <div className="pointer-events-none absolute -left-12 -bottom-12 h-44 w-44 rounded-full bg-white/5 blur-2xl z-20" />
 
             {project.imageUrl ? (
-              <motion.img
+              <m.img
                 src={project.imageUrl}
                 alt={project.title ?? "Project"}
                 loading="lazy"
@@ -292,7 +285,7 @@ function ProjectPanel({
             {/* Nord shade */}
 
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E3440]/70 via-[#2E3440]/10 to-[#2E3440]/30 z-10" />
-          </motion.div>
+          </m.div>
 
           {/* Glass info panel */}
 
@@ -362,7 +355,7 @@ function ProjectPanel({
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </article>
   )
 }
@@ -379,7 +372,7 @@ function ProjectList({
   reduce: boolean
 }) {
   return (
-    <div className="relative z-10 px-2 md:px-16">
+    <Container variant="full" className="relative z-10">
       {projects.map((project, index) => (
         <ProjectPanel
           key={project.id}
@@ -389,7 +382,7 @@ function ProjectList({
           reduce={reduce}
         />
       ))}
-    </div>
+    </Container>
   )
 }
 
@@ -398,7 +391,7 @@ function ProjectList({
 ====================================================== */
 
 export default function Projects() {
-  const { projects, loading, error } = useProjects(3)
+  const { projects, loading, error } = useProjects()
   const reduce = useReducedMotion() ?? false
   const lenis = useLenis()
 
@@ -429,45 +422,45 @@ export default function Projects() {
 
   if (loading) {
     return (
-      <section
+      <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent text-white"
+        className="flex min-h-[500px] items-center justify-center bg-transparent"
       >
         <p className="text-white/40">Loading projects...</p>
-      </section>
+      </Section>
     )
   }
 
   if (error) {
     return (
-      <section
+      <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent text-white"
+        className="flex min-h-[500px] items-center justify-center bg-transparent"
       >
         <p className="text-red-300/70">
           Failed to load projects.
         </p>
-      </section>
+      </Section>
     )
   }
 
   if (projects.length === 0) {
     return (
-      <section
+      <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent text-white"
+        className="flex min-h-[500px] items-center justify-center bg-transparent"
       >
         <p className="text-white/40">
           No projects found.
         </p>
-      </section>
+      </Section>
     )
   }
 
   return (
-    <section
+    <Section
       id="projects"
-      className="relative overflow-x-clip bg-transparent pt-24 text-white md:pt-10"
+      className="bg-transparent pt-[var(--section-header-top)]"
     >
       <ProjectsHeader count={projects.length} />
 
@@ -475,6 +468,6 @@ export default function Projects() {
         projects={projects}
         reduce={reduce}
       />
-    </section>
+    </Section>
   )
 }

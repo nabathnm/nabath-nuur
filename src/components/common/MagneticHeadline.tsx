@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -120,7 +120,7 @@ function MagneticChar({
   }
 
   return (
-    <motion.span
+    <m.span
       ref={spanRef}
       style={{
         x: springX,
@@ -130,7 +130,7 @@ function MagneticChar({
       className={`inline-block select-none will-change-transform ${className}`}
     >
       {char}
-    </motion.span>
+    </m.span>
   );
 }
 

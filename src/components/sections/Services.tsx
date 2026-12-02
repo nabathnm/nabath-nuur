@@ -1,7 +1,8 @@
 "use client";
 
+import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
 import {
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -88,8 +89,6 @@ const services: ServiceItem[] = [
   },
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 export default function Services() {
   const trackRef = useRef<HTMLDivElement>(null);
   const panelsContainerRef = useRef<HTMLDivElement>(null);
@@ -159,9 +158,9 @@ export default function Services() {
   const trackHeight = `${services.length * 100}vh`;
 
   return (
-    <section
+    <Section
       id="services"
-      className="relative overflow-x-clip bg-[#2E3440] text-white"
+      className="bg-[#2E3440]"
     >
       {/* =====================================================
           SCROLL TRACK (Vertical canvas driving horizontal travel)
@@ -174,26 +173,16 @@ export default function Services() {
         {/* =====================================================
             STICKY STAGE (Locked in viewport)
         ====================================================== */}
-        <div className="sticky top-0 flex h-screen min-h-dvh w-full flex-col justify-between overflow-hidden py-6 sm:py-8 lg:py-10">
-          <div className="relative z-10 mx-auto flex h-full w-full max-w-[1600px] flex-col justify-between px-6 md:px-8 lg:px-16">
+        <div className="sticky top-0 flex h-screen min-h-dvh w-full flex-col justify-between overflow-hidden pt-[var(--section-header-top)] pb-6 sm:pb-8 lg:pb-10">
+          <Container className="relative z-10 flex h-full flex-col justify-between">
             {/* Top section: Mini header + Headline */}
             <div>
-              {/* =====================================================
-                  SECTION MINI HEADER (Consistent with Projects & Tools)
-              ====================================================== */}
-              <div className="mb-4 sm:mb-6 flex w-full items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-white/30" />
-
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/35">
-                    Services
-                  </span>
-                </div>
-
-                <span className="text-[10px] uppercase tracking-[0.3em] text-white/25">
-                  ({pad(services.length)}) Selected
-                </span>
-              </div>
+              <SectionMiniHeader
+                label="Services"
+                count={services.length}
+                contained={false}
+                className="mb-4 sm:mb-6"
+              />
 
               <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl leading-[1.08]">
                 What I can do{" "}
@@ -208,7 +197,7 @@ export default function Services() {
                 HORIZONTAL MOVING PANELS STAGE
             ====================================================== */}
             <div className="relative my-auto flex flex-1 items-center overflow-visible py-2 sm:py-4">
-              <motion.div
+              <m.div
                 ref={panelsContainerRef}
                 style={{ x }}
                 className="flex items-stretch"
@@ -297,7 +286,7 @@ export default function Services() {
                     </div>
                   );
                 })}
-              </motion.div>
+              </m.div>
             </div>
 
             {/* =====================================================
@@ -320,7 +309,7 @@ export default function Services() {
                     Scroll to explore
                   </span>
                   <div className="relative h-1 w-28 sm:w-44 md:w-56 overflow-hidden rounded-full bg-white/10">
-                    <motion.div
+                    <m.div
                       className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#88C0D0] to-[#81A1C1] rounded-full"
                       style={{
                         scaleX: smoothProgress,
@@ -331,9 +320,9 @@ export default function Services() {
                 </div>
               </div>
             </div>
-          </div>
+          </Container>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

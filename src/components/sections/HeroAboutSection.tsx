@@ -1,5 +1,6 @@
 "use client";
 
+import { Container, Section } from "@/components/layout/Container";
 import FloatingStickers from "@/components/common/FloatingStickers";
 import MagneticHeadline from "@/components/common/MagneticHeadline";
 import ScrollMaskCard, { ScrollReveal } from "@/components/common/ScrollMaskCard";
@@ -7,7 +8,7 @@ import TerminalModal, { type StickerInfo } from "@/components/common/TerminalMod
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useLenis } from "@/lib/lenis";
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -451,10 +452,10 @@ export default function HeroAboutSection() {
       {/* =====================================================
           1. HERO SECTION (#home)
           ====================================================== */}
-      <section
+      <Section
         id="home"
         ref={heroRef}
-        className="relative flex min-h-screen items-center pt-10 pb-12 sm:pt-10 lg:pt-0"
+        className="flex min-h-screen items-center pt-10 pb-12 sm:pt-10 lg:pt-0"
       >
         {/* Ambient background glow (pure CSS, lightweight) */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -464,8 +465,8 @@ export default function HeroAboutSection() {
 
         {/* Hero Content Grid */}
         <div className="pointer-events-none relative z-10 flex min-h-screen w-full items-center pt-10 pb-16">
-          <div className="pointer-events-none relative mx-auto flex w-full max-w-[1600px] px-6 sm:px-10 md:px-12 lg:px-16 xl:px-20">
-            <motion.div
+          <Container className="pointer-events-none relative flex">
+            <m.div
               variants={heroContainerVariants}
               initial="hidden"
               animate="visible"
@@ -474,25 +475,25 @@ export default function HeroAboutSection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14">
                 {/* Left: Magnetic Headline */}
                 <div className="lg:col-span-7 xl:col-span-7 text-left">
-                  <motion.div variants={heroItemVariants} className="pointer-events-none relative z-10">
+                  <m.div variants={heroItemVariants} className="pointer-events-none relative z-10">
                     <div className="pointer-events-auto inline-block">
                       <MagneticHeadline className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-[1.08] tracking-[-0.03em]" />
                     </div>
-                  </motion.div>
+                  </m.div>
                 </div>
 
                 {/* Right: Terminal Modal Console */}
                 <div className="lg:col-span-5 xl:col-span-5 w-full">
-                  <motion.div variants={heroItemVariants} className="pointer-events-auto relative z-20 w-full">
+                  <m.div variants={heroItemVariants} className="pointer-events-auto relative z-20 w-full">
                     <TerminalModal
                       sticker={selectedSticker}
                       onClose={() => setSelectedSticker(null)}
                     />
-                  </motion.div>
+                  </m.div>
                 </div>
               </div>
-            </motion.div>
-          </div>
+            </m.div>
+          </Container>
         </div>
 
         {/* Floating Draggable Stickers */}
@@ -500,7 +501,7 @@ export default function HeroAboutSection() {
           heroRef={heroRef}
           onSelectSticker={(info) => setSelectedSticker(info)}
         />
-      </section>
+      </Section>
 
       {/* =====================================================
           2. TRANSITION CARDS DIVIDER (Stationary Tilted Deck)
@@ -552,7 +553,7 @@ export default function HeroAboutSection() {
         <div ref={aboutTrackRef} className="relative z-10 h-[290vh]">
           <div className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden">
             {/* BACKGROUND EDITORIAL HEADLINE */}
-            <motion.div
+            <m.div
               style={{ opacity: introOpacity }}
               className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center select-none px-6"
               aria-hidden="true"
@@ -577,7 +578,7 @@ export default function HeroAboutSection() {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* FLOATING COMPONENTS (Ref: Umi Landing Page Floating Constellation) */}
             <AboutFloatingItems introOpacity={introOpacity} />

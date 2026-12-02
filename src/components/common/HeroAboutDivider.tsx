@@ -1,5 +1,6 @@
 "use client";
 
+import { Container } from "@/components/layout/Container";
 import { useLenis } from "@/lib/lenis";
 import { ArrowUpRight } from "lucide-react";
 
@@ -425,7 +426,10 @@ export default function HeroAboutDivider({ className = "" }: HeroAboutDividerPro
       <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-[#2E3440] to-transparent z-30 lg:hidden" />
 
       {/* Stationary Cards Stage: generous vertical headroom to prevent any clipping */}
-      <div className="relative z-10 w-full overflow-visible no-scrollbar pt-12 pb-16 sm:pt-16 sm:pb-20 flex items-center justify-center px-6 sm:px-10 lg:px-14">
+      <Container
+        variant="full"
+        className="relative z-10 overflow-visible no-scrollbar pt-12 pb-16 sm:pt-16 sm:pb-20 flex items-center justify-center px-[var(--section-px)]"
+      >
         <div className="flex shrink-0 items-center -space-x-10 sm:-space-x-14 md:-space-x-16 lg:-space-x-20 xl:space-x-12 py-4">
           {CARDS_DATA.map((card, idx) => (
             <div
@@ -440,7 +444,7 @@ export default function HeroAboutDivider({ className = "" }: HeroAboutDividerPro
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import {
-  motion,
+  m,
   useReducedMotion,
   type Easing,
 } from "framer-motion"
@@ -152,7 +152,7 @@ function Sticker({
     // Outer layer: z-30 on top of hero content, pointer-events-none so space between stickers is free
     <div className={`pointer-events-none absolute z-30 ${className}`}>
       {/* Float layer: entrance animation + idle gentle floating */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, scale: 0.5, y: 20 }}
         animate={
           prefersReducedMotion
@@ -206,7 +206,7 @@ function Sticker({
       >
         {isInteractive ? (
           // Drag layer: draggable, tactile, clickable to launch terminal
-          <motion.div
+          <m.div
             drag
             dragConstraints={heroRef}
             dragElastic={0.2}
@@ -228,11 +228,11 @@ function Sticker({
             title={info ? `Click to inspect ${info.title} (or drag me!)` : undefined}
           >
             {children}
-          </motion.div>
+          </m.div>
         ) : (
           <div className="pointer-events-none select-none">{children}</div>
         )}
-      </motion.div>
+      </m.div>
     </div>
   )
 }

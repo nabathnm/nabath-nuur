@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import React, { useMemo, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -142,7 +142,7 @@ export function BouncingText({
               const squash2 = Math.max(0.85, 1 - (1 - baseConfig.squash2) * heightFactor);
 
               return (
-                <motion.span
+                <m.span
                   key={`${wordIdx}-${index}`}
                   className="inline-block origin-bottom"
                   style={{
@@ -170,7 +170,7 @@ export function BouncingText({
                   }}
                 >
                   {char}
-                </motion.span>
+                </m.span>
               );
             })}
           </span>

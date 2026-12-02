@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -12,6 +12,7 @@ import { useEffect, useRef, type ComponentType, type ReactNode } from "react"
 import { Mail } from "lucide-react"
 import { useLenis } from "@/lib/lenis"
 import Snap from "lenis/snap"
+import { Container, Section } from "@/components/layout/Container"
 import ScrollMaskCard from "../common/ScrollMaskCard"
 import AboutFloatingItems from "../common/AboutFloatingItems"
 
@@ -166,9 +167,9 @@ function SideReveal({
   const x = useTransform(progress, range, [from, 0])
 
   return (
-    <motion.div style={{ opacity, x }} className={className}>
+    <m.div style={{ opacity, x }} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -235,10 +236,10 @@ export default function About() {
   return (
     // overflow-x-clip (not overflow-hidden) keeps `position: sticky` working
     // while still preventing horizontal overflow.
-    <section
+    <Section
       id="about"
       aria-labelledby="about-heading"
-      className="relative overflow-x-clip bg-transparent text-white"
+      className="bg-transparent"
     >
       {/* The background text is decorative (aria-hidden), so expose a real heading */}
       <h2 id="about-heading" className="sr-only">
@@ -261,9 +262,9 @@ export default function About() {
 
         <div className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden">
           {/* BACKGROUND EDITORIAL HEADLINE */}
-          <motion.div
+          <m.div
             style={{ opacity: introOpacity }}
-            className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center select-none px-6"
+            className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center select-none px-[var(--section-px)]"
             aria-hidden="true"
           >
             <div className="flex flex-col items-center justify-center gap-3 sm:gap-5 md:gap-7 text-center font-bold tracking-tight text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] 2xl:text-[8rem]">
@@ -284,7 +285,7 @@ export default function About() {
                 <span>Experiences</span>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* FLOATING COMPONENTS (Ref: Umi Landing Page Floating Constellation) */}
           <AboutFloatingItems introOpacity={introOpacity} />
@@ -330,7 +331,7 @@ export default function About() {
             }
           >
             {/* Fullscreen content, revealed progressively (split 3-column layout) */}
-            <div className="relative mx-auto flex h-full min-h-dvh w-full max-w-[1600px] flex-col justify-end gap-6 px-6 pt-20 pb-10 sm:pb-12 md:px-8 lg:grid lg:min-h-0 lg:grid-cols-[1fr_minmax(280px,32%)_1fr] lg:items-center lg:gap-12 lg:px-16 lg:py-16">
+            <Container className="relative flex h-full min-h-dvh flex-col justify-end gap-6 pt-20 pb-10 sm:pb-12 lg:grid lg:min-h-0 lg:grid-cols-[1fr_minmax(280px,32%)_1fr] lg:items-center lg:gap-12 lg:py-16">
               {/* ============ KIRI: identitas ============ */}
               <div className="flex flex-col gap-4 text-center sm:gap-5 lg:items-start lg:text-left">
                 <SideReveal
@@ -446,10 +447,10 @@ export default function About() {
                   </ul>
                 </SideReveal>
               </div>
-            </div>
+            </Container>
           </ScrollMaskCard>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

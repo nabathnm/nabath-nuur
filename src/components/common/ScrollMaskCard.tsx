@@ -2,7 +2,7 @@
 
 import {
   animate,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useTransform,
@@ -58,9 +58,9 @@ export function ScrollReveal({
   const y = useTransform(progress, range, [28, 0])
 
   return (
-    <motion.div style={{ opacity, y }} className={className}>
+    <m.div style={{ opacity, y }} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -216,7 +216,7 @@ export default function ScrollMaskCard({
       ref={frameRef}
       className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
     >
-      <motion.div
+      <m.div
         style={{
           width,
           height,
@@ -263,41 +263,41 @@ export default function ScrollMaskCard({
         />
 
         {/* Extra dimming for fullscreen text legibility */}
-        <motion.div
+        <m.div
           style={{ opacity: dimOpacity }}
           className="absolute inset-0 bg-[#2E3440]"
         />
 
         {/* Glass layer (fades out when fullscreen) */}
-        <motion.div
+        <m.div
           style={{ opacity: glassOpacity }}
           className="absolute inset-0 rounded-[inherit]"
         >
           <Glass rounded="rounded-[inherit]" />
-        </motion.div>
+        </m.div>
 
         {/* Idle card content */}
         {idleContent && (
-          <motion.div
+          <m.div
             style={{ opacity: idleOpacity }}
             className="absolute inset-0 z-10"
           >
             {idleContent}
-          </motion.div>
+          </m.div>
         )}
 
         {/* Fullscreen content */}
         {children && (
-          <motion.div
+          <m.div
             style={{ pointerEvents: contentPointerEvents }}
             className="absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
           >
             <div className="flex h-full w-full items-center justify-center">
               {children}
             </div>
-          </motion.div>
+          </m.div>
         )}
-      </motion.div>
+      </m.div>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Glass from "@/components/ui/glass";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, Copy, RefreshCw, Sparkles, Terminal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -244,7 +244,7 @@ export default function TerminalModal({
           <div className="mt-3.5">
             <AnimatePresence mode="wait">
               {showOutput && (
-                <motion.div
+                <m.div
                   key={activeInfo.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -297,7 +297,7 @@ export default function TerminalModal({
                       </div>
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

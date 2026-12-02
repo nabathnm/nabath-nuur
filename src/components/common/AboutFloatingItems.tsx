@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type MotionValue } from "framer-motion";
+import { m, useReducedMotion, type MotionValue } from "framer-motion";
 import {
   Check,
   GitBranch,
@@ -37,7 +37,7 @@ function FloatingCard({
   const reduceMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       whileHover={{ scale: 1.05, rotate: 0, zIndex: 50 }}
       initial={{ opacity: 0, scale: 0.6, rotate }}
       animate={
@@ -71,7 +71,7 @@ function FloatingCard({
       className={`pointer-events-auto absolute cursor-default select-none will-change-transform ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -79,7 +79,7 @@ export default function AboutFloatingItems({
   introOpacity,
 }: AboutFloatingItemsProps) {
   return (
-    <motion.div
+    <m.div
       style={{ opacity: introOpacity }}
       className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-hidden"
       aria-hidden="true"
@@ -280,6 +280,6 @@ export default function AboutFloatingItems({
           </div>
         </div>
       </FloatingCard>
-    </motion.div>
+    </m.div>
   );
 }

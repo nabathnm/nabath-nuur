@@ -1,3 +1,4 @@
+import { Container, Section } from "@/components/layout/Container"
 import { Mail } from "lucide-react"
 
 /* =====================================================
@@ -82,15 +83,17 @@ export default function Footer() {
   ]
 
   return (
-    <footer
+    <Section
+      as="footer"
       id="contact"
-      className="relative mt-24 overflow-hidden border-t border-white/10 bg-transparent text-white pt-16 md:mt-32 md:pt-20 lg:mt-10 lg:pt-6 pb-10"
+      overflow="hidden"
+      className="mt-24 border-t border-white/10 bg-transparent pt-16 pb-10 md:mt-32 md:pt-20 lg:mt-10 lg:pt-6"
     >
       {/* Ambient glow */}
       <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#88C0D0]/10 blur-3xl" />
 
-      {/* Main Footer Container with consistent padding across all viewports */}
-      <div className="relative mx-auto w-full max-w-[1600px] px-6 md:px-8 lg:px-16">
+      {/* Main Footer Container with consistent global tokens */}
+      <Container className="relative">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Identity (Left) */}
@@ -153,7 +156,7 @@ export default function Footer() {
             Designed &amp; built with React + TypeScript
           </p>
         </div>
-      </div>
-    </footer>
+      </Container>
+    </Section>
   )
 }

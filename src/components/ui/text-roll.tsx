@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -65,7 +65,7 @@ function RollChar({
       className="relative inline-block h-[1.12em] overflow-hidden align-baseline"
       style={{ verticalAlign: "baseline" }}
     >
-      <motion.span
+      <m.span
         className="flex flex-col will-change-transform"
         style={{ height: "300%", y }}
       >
@@ -89,7 +89,7 @@ function RollChar({
             {char}
           </span>
         </span>
-      </motion.span>
+      </m.span>
     </span>
   );
 }
