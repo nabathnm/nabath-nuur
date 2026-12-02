@@ -2,7 +2,6 @@ import { lazy, Suspense } from "react"
 import { LazyMotion } from "framer-motion"
 import Navbar from "./components/layout/Navbar"
 import Hero from "./components/sections/Hero"
-import HeroAboutDivider from "./components/common/HeroAboutDivider"
 import About from "./components/sections/About"
 import Tools from "./components/sections/Tools"
 import UfoCursor from "./components/ui/UfoCursor"
@@ -22,7 +21,7 @@ export function App() {
 
         <div className="relative z-10">
           <Hero />
-          <HeroAboutDivider />
+          {/* <HeroAboutDivider /> */}
           <About />
           {/* <Services /> */}
           <Tools />
@@ -60,7 +59,6 @@ export function App() {
           </Suspense>
         </div>
 
-        {/* Smooth Cursor-Following UFO Companion */}
         <UfoCursor />
       </div>
     </LazyMotion>

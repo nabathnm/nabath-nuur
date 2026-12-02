@@ -313,7 +313,7 @@ function TransitionCardItem({
         };
       case "blue":
         return {
-          container: "bg-gradient-to-br from-[#5E81AC] via-[#507299] to-[#3B4252] text-white border border-[#81A1C1]/40 shadow-[0_24px_50px_rgba(94,129,172,0.35)]",
+          container: "bg-gradient-to-br from-[#5E81AC] via-[#3F628A] to-[#1E3A5F] text-white border border-[#81A1C1]/40 shadow-[0_24px_50px_rgba(94,129,172,0.35)]",
           eyebrow: "text-white/70",
           title: "text-white",
           buttonIcon: "bg-white text-[#2E3440]",

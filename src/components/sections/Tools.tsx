@@ -1,10 +1,10 @@
 "use client";
 
+import { SectionMascot } from "@/components/common/SectionMascot";
 import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
-import { BouncingText } from "@/components/ui/bouncing-text";
+import { BouncingText, BouncingTextGroup } from "@/components/ui/bouncing-text";
 import { useTools } from "@/hooks/useTools";
 import type { Tool } from "@/models/tool";
-import { m, useReducedMotion } from "framer-motion";
 import { Cpu } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import cat2Img from "../sticker/cat2.png";
@@ -251,7 +251,6 @@ const MarqueeRow = React.memo(function MarqueeRow({
 export default function Tools() {
   const { tools, loading, error } = useTools();
   const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
   // PERF: Track whether section is in viewport to pause animations
   const [isVisible, setIsVisible] = React.useState(false);
 
@@ -287,7 +286,7 @@ export default function Tools() {
       id="tools"
       ref={sectionRef}
       overflow="hidden"
-      className="flex min-h-screen select-none flex-col justify-between bg-[#2E3440] pt-[var(--section-header-top)] sm:pb-10 lg:pb-10"
+      className="flex min-h-screen select-none flex-col justify-between bg-[#2E3440] pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10"
     >
       {/* ── Header ── */}
       <SectionMiniHeader
@@ -297,40 +296,18 @@ export default function Tools() {
       />
 
       {/* ── Title ── */}
-      <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4.6rem]">
-        <div className="max-w-[75%] md:max-w-[70%]">
+      <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
+        <BouncingTextGroup className="max-w-[75%] md:max-w-[70%]">
           <BouncingText intensity="subtle" duration={0.80} stagger={0.055} tempo="varied" className="w-240">
             Technologies used across
           </BouncingText>
           <BouncingText intensity="subtle" duration={0.94} stagger={0.048} delayOffset={10} tempo="varied" className="w-240 pt-2">
             Software Development.
           </BouncingText>
-        </div>
+        </BouncingTextGroup>
 
         {/* Absolute Cat 2 di sebelah kanan title */}
-        <m.div
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  y: [10, 20, 10],
-                  rotate: [-1, 2.5, -1],
-                }
-          }
-          transition={{
-            duration: 4.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="pointer-events-none absolute right-[var(--section-px)] top-1/2 -translate-y-1/2 select-none z-20"
-        >
-          <img
-            src={cat2Img}
-            alt="Cat mascot"
-            draggable={false}
-            className="w-20 sm:w-28 md:w-36 lg:w-48 xl:w-56 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:scale-105 pointer-events-auto"
-          />
-        </m.div>
+        <SectionMascot src={cat2Img} rotateRange={[-1, 2.5, -1]} />
       </Container>
 
       {/* ── Marquee stage (full-bleed) ── */}

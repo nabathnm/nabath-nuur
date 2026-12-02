@@ -1,3 +1,4 @@
+import { SectionMascot } from "@/components/common/SectionMascot";
 import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useExperiences } from "@/hooks/useExperiences";
@@ -16,7 +17,7 @@ import {
 import Snap from "lenis/snap";
 import { CalendarDays } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import BouncingText from "../ui/bouncing-text";
+import { BouncingText, BouncingTextGroup } from "../ui/bouncing-text";
 import cat3Img from "../sticker/cat3.png";
 
 /* =====================================================
@@ -46,7 +47,7 @@ const THEME_CYCLE: ExperienceTheme[] = ["blue", "dark", "orange", "green", "whit
 const THEMES: Record<ExperienceTheme, ExperienceThemeConfig> = {
     blue: {
         container:
-            "bg-gradient-to-br from-[#5E81AC] via-[#507299] to-[#3B4252] text-white border border-[#81A1C1]/40 shadow-[0_24px_50px_rgba(94,129,172,0.35)]",
+            "bg-gradient-to-br from-[#5E81AC] via-[#3F628A] to-[#1E3A5F] text-white border border-[#81A1C1]/40 shadow-[0_24px_50px_rgba(94,129,172,0.35)]",
         eyebrow: "text-[#88C0D0]",
         title: "text-white",
         companyPill: "bg-white/15 border-white/20 text-white",
@@ -617,52 +618,30 @@ export default function Experiences() {
                 </div>
 
                 {/* STICKY STAGE */}
-                <div className="sticky top-0 flex h-dvh w-full flex-col justify-center overflow-hidden">
+                <div className="sticky top-0 flex h-dvh w-full flex-col justify-between overflow-hidden pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10">
                     <SectionMiniHeader
                         label="Experiences"
                         count={experiences.length}
-                        pinned
+                        className="relative z-10 mb-8"
                     />
 
-                          <Container className="relative z-10 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4.6rem]">
-                            <div className="max-w-[75%] md:max-w-[70%]">
+                          <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
+                            <BouncingTextGroup className="max-w-[75%] md:max-w-[70%]">
                               <BouncingText intensity="subtle" duration={0.82} stagger={0.055} tempo="varied" className="w-240">
                                 Professional journey and
                               </BouncingText>
                               <BouncingText intensity="subtle" duration={0.96} stagger={0.046} delayOffset={12} tempo="varied" className="w-240 pt-2">
                                 Work Experiences.
                               </BouncingText>
-                            </div>
+                            </BouncingTextGroup>
 
                             {/* Absolute Cat 3 di sebelah kanan title */}
-                            <m.div
-                              animate={
-                                reduce
-                                  ? undefined
-                                  : {
-                                      y: [0, -10, 0],
-                                      rotate: [1, -2.5, 1],
-                                    }
-                              }
-                              transition={{
-                                duration: 4.6,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                              }}
-                              className="pointer-events-none absolute right-[var(--section-px)] top-1/2 -translate-y-1/2 select-none z-20"
-                            >
-                              <img
-                                src={cat3Img}
-                                alt="Cat mascot"
-                                draggable={false}
-                                className="w-20 sm:w-28 md:w-36 lg:w-48 xl:w-56 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:scale-105 pointer-events-auto"
-                              />
-                            </m.div>
+                            <SectionMascot src={cat3Img} duration={4.6} rotateRange={[1, -2.5, 1]} />
                           </Container>
 
                           
 
-                    <Container className="relative z-10">
+                    <Container className="relative z-10 my-auto">
                             {/* MOBILE / TABLET TABS (< lg) */}
                             <div
                                 role="tablist"
@@ -763,7 +742,7 @@ export default function Experiences() {
                                 {/* RIGHT — scroll-driven card stack */}
                                 <div className="lg:col-span-6">
                                     <div className="relative w-full pt-9 sm:pt-10">
-                                        <div className="relative h-[490px] w-full sm:h-[510px] lg:h-[530px] xl:h-[540px]">
+                                        <div className="relative h-[450px] w-full sm:h-[480px] lg:h-[clamp(440px,54dvh,540px)]">
                                             {experiences.map((experience, index) => (
                                                 <StackCard
                                                     key={experience.id}

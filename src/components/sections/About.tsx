@@ -267,22 +267,24 @@ export default function About() {
             className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center select-none px-[var(--section-px)]"
             aria-hidden="true"
           >
-            <div className="flex flex-col items-center justify-center gap-3 sm:gap-5 md:gap-7 text-center font-bold tracking-tight text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] 2xl:text-[8rem]">
+            <div className="flex flex-col items-center justify-center gap-3 sm:gap-5 md:gap-7 text-center font-bold tracking-tight text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] 2xl:text-[8rem]">
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-                <span>Everything</span>
-                <div className="w-80 bg-white h-20 rounded-full" />
-                <span>You</span>
+                <span className="text-[#ECEFF4]">Everything</span>
+                <div className="h-20 w-80 rounded-full bg-gradient-to-r from-[#5E81AC] via-[#88C0D0] to-[#81A1C1] shadow-[0_12px_32px_rgba(136,192,208,0.2)]" />
+                <span className="text-[#88C0D0]">You</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-                <span>Need</span>
-                <div className="w-90 bg-white h-20 rounded-full" />
-                <span>To</span>
-                <span>Build</span>
+                <span className="text-[#EBCB8B]">Need</span>
+                <div className="h-20 w-90 rounded-full bg-gradient-to-r from-[#D08770] via-[#C5765F] to-[#BF616A] shadow-[0_12px_32px_rgba(208,135,112,0.2)]" />
+                <span className="text-[#ECEFF4]">To</span>
+                <span className="text-[#D08770]">Build</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
-                <span>Digital</span>
-                <div className="w-20 bg-white h-20 rounded-full" />
-                <span>Experiences</span>
+                <span className="text-[#A3BE8C]">Digital</span>
+                <div className="h-20 w-20 rounded-full bg-gradient-to-br from-[#8FBC8F] via-[#A3BE8C] to-[#4F7942] shadow-[0_12px_32px_rgba(163,190,140,0.2)]" />
+                <span className="bg-gradient-to-r from-[#ECEFF4] via-[#88C0D0] to-[#81A1C1] bg-clip-text pb-2 -mb-2 text-transparent">
+                  Experiences
+                </span>
               </div>
             </div>
           </m.div>

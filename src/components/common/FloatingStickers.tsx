@@ -237,6 +237,41 @@ function Sticker({
   )
 }
 
+const STICKER_BOX_CLASS =
+  "relative h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28"
+
+interface StickerVisualProps {
+  src: string
+  alt: string
+  hint?: string
+  glowClass: string
+}
+
+function StickerVisual({
+  src,
+  alt,
+  hint = "tap to inspect",
+  glowClass,
+}: StickerVisualProps) {
+  return (
+    <div
+      className={`group/item relative rounded-3xl p-2 transition-all duration-300 ${glowClass}`}
+    >
+      <div className={STICKER_BOX_CLASS}>
+        <img
+          src={src}
+          alt={alt}
+          className="pointer-events-auto h-full w-full object-contain drop-shadow-md transition-transform duration-300 group-hover/item:scale-105"
+          draggable={false}
+        />
+        <span className="pointer-events-none absolute top-full left-1/2 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[#2E3440]/90 px-2 py-0.5 text-[10px] font-mono text-[#88C0D0] opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover/item:opacity-100">
+          {hint}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 /* ------------------------------------------------------------------ */
 /*  Main Floating Stickers Composition (NO EXTRA STICKERS)           */
 /* ------------------------------------------------------------------ */
@@ -263,17 +298,11 @@ export default function FloatingStickers({
         float={{ y: 8, rotate: -3, duration: 6 }}
         {...shared}
       >
-        <div className="group/item relative rounded-3xl p-3 sm:p-4 transition-all duration-300 hover:drop-shadow-[0_12px_30px_rgba(235,203,139,0.45)]">
-          <img
-            src={ubImg}
-            alt="Universitas Brawijaya"
-            className="h-18 w-18 sm:h-22 sm:w-22 md:h-24 md:w-24 object-contain drop-shadow-md transition-transform duration-300 group-hover/item:scale-105 pointer-events-auto"
-            draggable={false}
-          />
-          <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#2E3440]/90 px-2 py-0.5 text-[10px] font-mono text-[#88C0D0] opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover/item:opacity-100 border border-white/10">
-            tap to inspect
-          </span>
-        </div>
+        <StickerVisual
+          src={ubImg}
+          alt="Universitas Brawijaya"
+          glowClass="hover:drop-shadow-[0_12px_30px_rgba(235,203,139,0.22)]"
+        />
       </Sticker>
 
       {/* ─── 2. Developer Laptop Sticker ────────────────────── */}
@@ -284,38 +313,27 @@ export default function FloatingStickers({
         float={{ y: 9, rotate: 4, duration: 6.5 }}
         {...shared}
       >
-        <div className="group/item relative rounded-3xl p-3 sm:p-4 transition-all duration-300 hover:drop-shadow-[0_12px_30px_rgba(136,192,208,0.45)]">
-          <img
-            src={laptopImg}
-            alt="Developer Workstation"
-            className="h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 object-contain drop-shadow-md transition-transform duration-300 group-hover/item:scale-105 pointer-events-auto"
-            draggable={false}
-          />
-          <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#2E3440]/90 px-2 py-0.5 text-[10px] font-mono text-[#88C0D0] opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover/item:opacity-100 border border-white/10">
-            tap to inspect
-          </span>
-        </div>
+        <StickerVisual
+          src={laptopImg}
+          alt="Developer Workstation"
+          glowClass="hover:drop-shadow-[0_12px_30px_rgba(136,192,208,0.22)]"
+        />
       </Sticker>
 
       {/* ─── 3. Cosmo the Astronaut Cat Sticker ────────────── */}
       <Sticker
         info={STICKER_DATA.cat}
-        className="right-2 bottom-0 sm:right-5 md:right-8 md:-bottom-4 lg:right-6 lg:-bottom-6"
+        className="right-[6%] bottom-[12%] sm:right-[10%] sm:bottom-[12%] lg:right-[14%] lg:bottom-[14%]"
         delay={0.7}
         float={{ y: 6, duration: 4.8 }}
         {...shared}
       >
-        <div className="group/cat relative w-44 sm:w-52 md:w-60 lg:w-68 xl:w-76 select-none p-2 transition-transform duration-300 hover:drop-shadow-[0_12px_35px_rgba(136,192,208,0.35)]">
-          <img
-            src={cat1Img}
-            alt="Cosmo the Cat"
-            className="w-full h-auto object-contain drop-shadow-md pointer-events-auto transition-transform duration-300 group-hover/cat:scale-105"
-            draggable={false}
-          />
-          <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#2E3440]/90 px-2 py-0.5 text-[10px] font-mono text-[#88C0D0] opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover/cat:opacity-100 border border-white/10">
-            drag or tap Cosmo
-          </span>
-        </div>
+        <StickerVisual
+          src={cat1Img}
+          alt="Cosmo the Cat"
+          hint="drag or tap Cosmo"
+          glowClass="hover:drop-shadow-[0_12px_35px_rgba(136,192,208,0.17)]"
+        />
       </Sticker>
 
       {/* ─── 4. Curriculum Vitae (CV) Sticker ──────────────── */}
@@ -326,20 +344,12 @@ export default function FloatingStickers({
         float={{ y: 7, rotate: 2.5, duration: 5.8 }}
         {...shared}
       >
-        <div className="group/item relative rounded-3xl p-3 sm:p-4 transition-all duration-300 hover:drop-shadow-[0_12px_30px_rgba(163,190,140,0.45)]">
-          <img
-            src={cvImg}
-            alt="Curriculum Vitae"
-            className="w-22 sm:w-26 md:w-30 lg:w-32 h-auto object-contain drop-shadow-md transition-transform duration-300 group-hover/item:scale-105 pointer-events-auto"
-            draggable={false}
-          />
-          <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#2E3440]/90 px-2 py-0.5 text-[10px] font-mono text-[#88C0D0] opacity-0 shadow-md backdrop-blur-sm transition-opacity group-hover/item:opacity-100 border border-white/10">
-            tap to inspect
-          </span>
-        </div>
+        <StickerVisual
+          src={cvImg}
+          alt="Curriculum Vitae"
+          glowClass="hover:drop-shadow-[0_12px_30px_rgba(163,190,140,0.22)]"
+        />
       </Sticker>
-
-      
     </>
   )
 }
