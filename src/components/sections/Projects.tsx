@@ -60,23 +60,12 @@ const PROJECT_GLOW_THEMES = [
   },
 ]
 
-/**
- * Mengatur kapan image reveal & scale selesai.
- *
- * "start end"  = bagian atas project mulai memasuki viewport dari bawah.
- * "start 60%"  = bagian atas project mencapai 60% tinggi viewport (responsif & cepat selesai).
- *
- * Angka lebih besar membuat reveal selesai lebih cepat.
- * Angka lebih kecil membuat reveal berlangsung lebih lama.
- */
+
 const IMAGE_REVEAL_OFFSET = "60%"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
-/* =====================================================
-   GENTLE / LOW-PROXIMITY SNAP CONFIGURATION
-   Jangkauan rendah (12%) agar tidak mengganggu scrolling alami user
-====================================================== */
+
 const PROJECT_SNAP_CONFIG = {
   // Durasi lebih singkat agar tidak menahan scroll lama-lama
   duration: 0.7,
@@ -103,20 +92,14 @@ function ProjectsHeader({ count }: { count: number }) {
 
       {/* Main Title (TextRoll - 3D Huruf Timbul) */}
       <Container className="relative flex justify-center pt-8 md:pt-10">
-        {/* Glow aura halus di belakang judul */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[130%] w-[90%] max-w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#88C0D0]/15 via-[#81A1C1]/25 to-[#88C0D0]/15 blur-3xl"
-        />
-
-        <h2 className="text-balance text-center text-[clamp(2.5rem,9.5vw,11rem)] font-black leading-[1.0] tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.45)] drop-shadow-[0_6px_14px_rgba(0,0,0,0.7)] drop-shadow-[0_16px_36px_rgba(0,0,0,0.8)] drop-shadow-[0_0_45px_rgba(136,192,208,0.3)]">
+        <h2 className="text-balance text-center text-[clamp(2.5rem,9.5vw,11rem)] font-black leading-none tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
           <TextRoll>Selected Project</TextRoll>
         </h2>
       </Container>
 
       {/* Divider: tetap tegas, tapi memudar di ujung dan ada titik aksen di tengah */}
       <Container className="relative mt-8 md:mt-10">
-        <div className="h-[3px] w-full rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+        <div className="h-0.75 w-full rounded-full bg-linear-to-r from-transparent via-white/80 to-transparent" />
         <span
           aria-hidden="true"
           className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#88C0D0] shadow-[0_0_12px_#88C0D0]"
