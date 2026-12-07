@@ -1,13 +1,14 @@
 import {
   m,
+  useInView,
   useReducedMotion,
   type Easing,
 } from "framer-motion"
 import { useRef } from "react"
-import cvImg from "../sticker/cv.png"
-import laptopImg from "../sticker/laptop.png"
-import ubImg from "../sticker/ub.png"
-import cat1Img from "../sticker/cat1.png"
+import cvImg from "../sticker/cv.webp"
+import laptopImg from "../sticker/laptop.webp"
+import ubImg from "../sticker/ub.webp"
+import cat1Img from "../sticker/cat1.webp"
 import { type StickerInfo } from "./TerminalModal"
 
 export const STICKER_DATA: Record<string, StickerInfo> = {
@@ -92,6 +93,7 @@ interface StickerProps {
   delay?: number
   float?: { y?: number; x?: number; rotate?: number; duration?: number }
   prefersReducedMotion: boolean | null
+  isInView: boolean
   heroRef?: React.RefObject<HTMLElement | null>
   onSelect?: (info: StickerInfo) => void
   isInteractive?: boolean
@@ -104,6 +106,7 @@ function Sticker({
   delay = 0.4,
   float = { y: 8, duration: 5 },
   prefersReducedMotion,
+  isInView,
   heroRef,
   onSelect,
   isInteractive = true,
@@ -155,8 +158,8 @@ function Sticker({
       <m.div
         initial={{ opacity: 0, scale: 0.5, y: 20 }}
         animate={
-          prefersReducedMotion
-            ? { opacity: 1, scale: 1, y: 0 }
+          prefersReducedMotion || !isInView
+            ? { opacity: 1, scale: 1, y: 0, x: 0, rotate: 0 }
             : {
                 opacity: 1,
                 scale: 1,
@@ -174,7 +177,7 @@ function Sticker({
             stiffness: 260,
             damping: 20,
           },
-          ...(prefersReducedMotion
+          ...(prefersReducedMotion || !isInView
             ? {}
             : {
                 y: float.y
@@ -261,6 +264,7 @@ function StickerVisual({
         <img
           src={src}
           alt={alt}
+          decoding="async"
           className="pointer-events-auto h-full w-full object-contain drop-shadow-md transition-transform duration-300 group-hover/item:scale-105"
           draggable={false}
         />
@@ -281,9 +285,13 @@ export default function FloatingStickers({
   onSelectSticker,
 }: FloatingStickersProps) {
   const prefersReducedMotion = useReducedMotion()
+  const fallbackRef = useRef<HTMLElement>(null)
+  const observedInView = useInView(heroRef ?? fallbackRef, { margin: "120px 0px" })
+  const isInView = heroRef ? observedInView : true
 
   const shared = {
     prefersReducedMotion,
+    isInView,
     heroRef,
     onSelect: onSelectSticker,
   }

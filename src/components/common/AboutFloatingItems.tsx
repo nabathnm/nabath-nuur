@@ -1,17 +1,19 @@
 "use client";
 
-import { m, useReducedMotion, type MotionValue } from "framer-motion";
+import { m, useInView, useReducedMotion, type MotionValue } from "framer-motion";
 import {
   Check,
   GitBranch,
   Layers,
   Sparkles,
 } from "lucide-react";
-import React from "react";
+import React, { createContext, useContext, useRef } from "react";
 
 // Asset imports
-import cvImg from "../sticker/cv.png";
-import ubImg from "../sticker/ub.png";
+import cvImg from "../sticker/cv.webp";
+import ubImg from "../sticker/ub.webp";
+
+const FloatingInViewContext = createContext(true);
 
 interface AboutFloatingItemsProps {
   introOpacity: MotionValue<number>;
@@ -35,14 +37,16 @@ function FloatingCard({
   delay = 0,
 }: FloatingCardProps) {
   const reduceMotion = useReducedMotion();
+  const isInView = useContext(FloatingInViewContext);
+  const shouldFloat = !reduceMotion && isInView;
 
   return (
     <m.div
       whileHover={{ scale: 1.05, rotate: 0, zIndex: 50 }}
       initial={{ opacity: 0, scale: 0.6, rotate }}
       animate={
-        reduceMotion
-          ? { opacity: 1, scale: 1, rotate }
+        !shouldFloat
+          ? { opacity: 1, scale: 1, y: 0, rotate }
           : {
               opacity: 1,
               scale: 1,
@@ -53,20 +57,24 @@ function FloatingCard({
       transition={{
         opacity: { duration: 0.5, delay },
         scale: { duration: 0.5, delay, type: "spring", stiffness: 240 },
-        y: {
-          duration,
-          repeat: Infinity,
-          repeatType: "reverse",
-          ease: "easeInOut",
-          delay,
-        },
-        rotate: {
-          duration: duration * 1.2,
-          repeat: Infinity,
-          repeatType: "reverse",
-          ease: "easeInOut",
-          delay,
-        },
+        ...(shouldFloat
+          ? {
+              y: {
+                duration,
+                repeat: Infinity,
+                repeatType: "reverse" as const,
+                ease: "easeInOut" as const,
+                delay,
+              },
+              rotate: {
+                duration: duration * 1.2,
+                repeat: Infinity,
+                repeatType: "reverse" as const,
+                ease: "easeInOut" as const,
+                delay,
+              },
+            }
+          : {}),
       }}
       className={`pointer-events-auto absolute cursor-default select-none will-change-transform ${className}`}
     >
@@ -78,8 +86,13 @@ function FloatingCard({
 export default function AboutFloatingItems({
   introOpacity,
 }: AboutFloatingItemsProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { margin: "100px 0px" });
+
   return (
+    <FloatingInViewContext.Provider value={isInView}>
     <m.div
+      ref={containerRef}
       style={{ opacity: introOpacity }}
       className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-hidden"
       aria-hidden="true"
@@ -100,7 +113,9 @@ export default function AboutFloatingItems({
               CODE CRAFT
             </span>
             <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A3BE8C] opacity-75" />
+              {isInView && (
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#A3BE8C] opacity-75" />
+              )}
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#A3BE8C]" />
             </span>
           </div>
@@ -209,6 +224,7 @@ export default function AboutFloatingItems({
             <img
               src={ubImg}
               alt="Universitas Brawijaya"
+              decoding="async"
               className="h-full w-full object-contain"
             />
           </div>
@@ -267,6 +283,7 @@ export default function AboutFloatingItems({
             <img
               src={cvImg}
               alt="Curriculum Vitae"
+              decoding="async"
               className="h-full w-full object-contain"
             />
           </div>
@@ -281,5 +298,6 @@ export default function AboutFloatingItems({
         </div>
       </FloatingCard>
     </m.div>
+    </FloatingInViewContext.Provider>
   );
 }

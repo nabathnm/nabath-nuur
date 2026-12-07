@@ -18,7 +18,7 @@ import Snap from "lenis/snap";
 import { CalendarDays } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BouncingText, BouncingTextGroup } from "../ui/bouncing-text";
-import cat3Img from "../sticker/cat3.png";
+import cat3Img from "../sticker/cat3.webp";
 
 /* =====================================================
    EXPERIENCE THEME VARIATIONS (Matching HeroAboutDivider)
@@ -327,7 +327,7 @@ function StackCard({
         <m.div
             style={{ y, zIndex: config.zIndex }}
             aria-hidden={!isActive}
-            className={`group absolute inset-0 flex w-full flex-col justify-between overflow-hidden rounded-[2.2rem] p-6 will-change-transform sm:p-7 lg:p-8 transition-all duration-300 ${theme.container}`}
+            className={`group absolute inset-0 flex w-full flex-col justify-between overflow-hidden rounded-[2.2rem] p-6 will-change-transform sm:p-7 lg:p-8 transition-[border-color,box-shadow] duration-300 ${theme.container}`}
         >
             {/* Ambient Corner Reflection (Matching HeroAboutDivider) */}
             <div
@@ -391,7 +391,7 @@ function StackCard({
                             {experience.tasks.slice(0, 3).map((task, idx) => (
                                 <div
                                     key={`${experience.id}-${idx}`}
-                                    className={`flex items-start gap-2.5 rounded-xl border p-2 sm:p-2.5 transition-all duration-300 ${theme.taskCard}`}
+                                    className={`flex items-start gap-2.5 rounded-xl border p-2 sm:p-2.5 transition-colors duration-300 ${theme.taskCard}`}
                                 >
                                     <span
                                         className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${theme.taskDot}`}

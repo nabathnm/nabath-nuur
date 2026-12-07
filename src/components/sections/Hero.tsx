@@ -46,7 +46,7 @@ export default function Hero() {
     >
       {/* Ambient background glow (pure CSS, lightweight) */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-[#88C0D0]/[0.04] blur-3xl" />
+        <div className="absolute -top-40 -left-40 h-125 w-125 rounded-full bg-[#88C0D0]/[0.04] blur-3xl" />
         <div className="absolute top-1/2 -right-40 h-[500px] w-[500px] rounded-full bg-[#5E81AC]/[0.04] blur-3xl" />
       </div>
 
@@ -85,7 +85,7 @@ export default function Hero() {
                     fallback={
                       <div
                         aria-hidden="true"
-                        className="h-[340px] w-full rounded-2xl border border-white/10 bg-[#2E3440]/60 backdrop-blur-md"
+                        className="h-85 w-full rounded-2xl border border-white/10 bg-[#2E3440]/60 backdrop-blur-md"
                       />
                     }
                   >

@@ -228,12 +228,12 @@ function ProjectPanel({
 
           {/* Subtle Ambient Back-Glow (Ref: Divider Card aesthetic) */}
           <div
-            className={`pointer-events-none absolute z-0 rounded-[2.5rem] bg-gradient-to-br ${theme.backglow} blur-3xl opacity-60 transition-opacity duration-500 hidden sm:block lg:bottom-6 lg:h-[92%] lg:w-[70%] ${sideImage}`}
+            className={`pointer-events-none absolute z-0 rounded-[2.5rem] bg-linear-to-br ${theme.backglow} blur-3xl opacity-60 transition-opacity duration-500 hidden sm:block lg:bottom-6 lg:h-[92%] lg:w-[70%] ${sideImage}`}
           />
 
           <m.div
             style={motionOn ? { clipPath, scale: cardScale } : undefined}
-            className={`group/card relative z-10 aspect-[4/5] w-full overflow-hidden rounded-[2rem] border ${theme.border} bg-gradient-to-br from-[#3B4252] to-[#2E3440] ${theme.shadow} transition-[border-color,box-shadow] duration-500 sm:aspect-[16/10] lg:absolute lg:bottom-10 lg:aspect-auto lg:h-[88%] lg:w-[68%] ${sideImage}`}
+            className={`group/card relative z-10 aspect-4/5 w-full overflow-hidden rounded-[2rem] border ${theme.border} bg-linear-to-br from-[#3B4252] to-[#2E3440] ${theme.shadow} transition-[border-color,box-shadow] duration-500 sm:aspect-16/10 lg:absolute lg:bottom-10 lg:aspect-auto lg:h-[88%] lg:w-[68%] ${sideImage}`}
           >
             {/* Ambient Corner Glow Orbs inside card */}
             <div
@@ -246,6 +246,7 @@ function ProjectPanel({
                 src={project.imageUrl}
                 alt={project.title ?? "Project"}
                 loading="lazy"
+                decoding="async"
                 draggable={false}
                 style={
                   motionOn
@@ -255,7 +256,7 @@ function ProjectPanel({
                       }
                     : undefined
                 }
-                className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover will-change-transform"
+                className="absolute inset-x-0 top-[-8%] h-[116%] w-full object-cover will-change-transform"
               />
             ) : (
               <div className="flex h-full items-center justify-center">
@@ -267,7 +268,7 @@ function ProjectPanel({
 
             {/* Nord shade */}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2E3440]/70 via-[#2E3440]/10 to-[#2E3440]/30 z-10" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#2E3440]/70 via-[#2E3440]/10 to-[#2E3440]/30 z-10" />
           </m.div>
 
           {/* Glass info panel */}
@@ -276,7 +277,7 @@ function ProjectPanel({
             className={`relative z-20 lg:absolute lg:bottom-[12%] lg:w-[40%] ${sideText}`}
           >
             <div
-              className={`group/info relative overflow-hidden rounded-[2rem] border ${theme.border} bg-white/[0.04] p-6 ${theme.shadow} backdrop-blur-xl transition-all duration-500 md:p-8 lg:max-h-[56dvh]`}
+              className={`group/info relative overflow-hidden rounded-[2rem] border ${theme.border} bg-white/4 p-6 ${theme.shadow} backdrop-blur-xl transition-all duration-500 md:p-8 lg:max-h-[56dvh]`}
             >
               <Glass rounded="rounded-[2rem]" />
 
@@ -327,7 +328,7 @@ function ProjectPanel({
                     {techStack.map((tech, i) => (
                       <span
                         key={i}
-                        className="rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-white/20 transition-colors px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/45 hover:text-white/70"
+                        className="rounded-full border border-white/10 bg-white/3 hover:bg-white/8 hover:border-white/20 transition-colors px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/45 hover:text-white/70"
                       >
                         {tech}
                       </span>
@@ -407,7 +408,7 @@ export default function Projects() {
     return (
       <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent"
+        className="flex min-h-125 items-center justify-center bg-transparent"
       >
         <p className="text-white/40">Loading projects...</p>
       </Section>
@@ -418,7 +419,7 @@ export default function Projects() {
     return (
       <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent"
+        className="flex min-h-125 items-center justify-center bg-transparent"
       >
         <p className="text-red-300/70">
           Failed to load projects.
@@ -431,7 +432,7 @@ export default function Projects() {
     return (
       <Section
         id="projects"
-        className="flex min-h-[500px] items-center justify-center bg-transparent"
+        className="flex min-h-125 items-center justify-center bg-transparent"
       >
         <p className="text-white/40">
           No projects found.
@@ -443,7 +444,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      className="bg-transparent pt-[var(--section-header-top)]"
+      className="bg-transparent pt-(--section-header-top)"
     >
       <ProjectsHeader count={projects.length} />
 

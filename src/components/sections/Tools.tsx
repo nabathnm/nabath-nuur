@@ -7,7 +7,7 @@ import { useTools } from "@/hooks/useTools";
 import type { Tool } from "@/models/tool";
 import { Cpu } from "lucide-react";
 import React, { useEffect, useRef } from "react";
-import cat2Img from "../sticker/cat2.png";
+import cat2Img from "../sticker/cat2.webp";
 
 /* =====================================================
    SEPARATOR TYPES
@@ -100,7 +100,7 @@ const ToolItem = React.memo(function ToolItem({
     return (
       <div className="relative flex shrink-0 cursor-default select-none items-center gap-3 px-3 py-1 opacity-100 transition-opacity duration-200 hover:opacity-70">
         {/* Icon: static styles, no hover border/bg transition to avoid repaints */}
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] p-1.5 text-white/60 sm:h-9 sm:w-9">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/3 p-1.5 text-white/60 sm:h-9 sm:w-9">
           <div
             className="flex h-full w-full items-center justify-center [&>svg]:h-full [&>svg]:w-full"
             dangerouslySetInnerHTML={{ __html: tool.svg }}
@@ -115,7 +115,7 @@ const ToolItem = React.memo(function ToolItem({
 
   return (
     <div className="relative flex shrink-0 cursor-default select-none items-center gap-3 px-3 py-1 opacity-100 transition-opacity duration-200 hover:opacity-70">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.02] p-1.5 text-white/50 sm:h-9 sm:w-9">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/2 p-1.5 text-white/50 sm:h-9 sm:w-9">
         <div
           className="flex h-full w-full items-center justify-center [&>svg]:h-full [&>svg]:w-full"
           dangerouslySetInnerHTML={{ __html: tool.svg }}
@@ -286,7 +286,7 @@ export default function Tools() {
       id="tools"
       ref={sectionRef}
       overflow="hidden"
-      className="flex min-h-screen select-none flex-col justify-between bg-[#2E3440] pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10"
+      className="flex min-h-screen select-none flex-col justify-between bg-[#2E3440] pt-(--section-header-top) pb-6 sm:pb-10 lg:pb-10"
     >
       {/* ── Header ── */}
       <SectionMiniHeader

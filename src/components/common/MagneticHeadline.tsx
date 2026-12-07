@@ -2,6 +2,7 @@
 
 import {
   m,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -137,6 +138,7 @@ function MagneticChar({
 export default function MagneticHeadline({ className = "" }: { className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const isInView = useInView(containerRef, { margin: "120px 0px" });
   const [isDesktop, setIsDesktop] = useState(false);
 
   // Controllers registered by each individual character
@@ -178,7 +180,7 @@ export default function MagneticHeadline({ className = "" }: { className?: strin
   };
 
   useEffect(() => {
-    if (!isDesktop || reducedMotion) return;
+    if (!isDesktop || reducedMotion || !isInView) return;
 
     const handleResize = () => {
       hasCachedRef.current = false;
@@ -272,7 +274,7 @@ export default function MagneticHeadline({ className = "" }: { className?: strin
       document.documentElement.removeEventListener("pointerleave", handlePointerLeave);
       resetAll();
     };
-  }, [isDesktop, reducedMotion]);
+  }, [isDesktop, isInView, reducedMotion]);
 
   return (
     <div ref={containerRef} className={`relative select-none ${className}`}>

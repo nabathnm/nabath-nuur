@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export default function UfoCursor() {
   const [isVisible, setIsVisible] = useState(false)
@@ -14,6 +14,8 @@ export default function UfoCursor() {
   const [isHoveringClickable, setIsHoveringClickable] = useState(false)
   const [isTouchDevice, setIsTouchDevice] = useState(false)
 
+  const isVisibleRef = useRef(false)
+  const lastTargetRef = useRef<EventTarget | null>(null)
   const reduceMotion = useReducedMotion()
 
   // Posisi mouse mentah
@@ -50,11 +52,15 @@ export default function UfoCursor() {
       mouseX.set(e.clientX - 40)
       mouseY.set(e.clientY - 55)
 
-      if (!isVisible) setIsVisible(true)
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true
+        setIsVisible(true)
+      }
 
-      // Cek apakah sedang hover di atas elemen interaktif (tombol, tautan, input)
-      const target = e.target as HTMLElement | null
-      if (target) {
+      // Skip DOM `.closest()` jika target hover belum berubah
+      if (e.target && e.target !== lastTargetRef.current) {
+        lastTargetRef.current = e.target
+        const target = e.target as HTMLElement
         const isClickable = Boolean(
           target.closest("a, button, [role='button'], input, textarea, select")
         )
@@ -64,8 +70,15 @@ export default function UfoCursor() {
 
     const handleMouseDown = () => setIsClicking(true)
     const handleMouseUp = () => setIsClicking(false)
-    const handleMouseLeave = () => setIsVisible(false)
-    const handleMouseEnter = () => setIsVisible(true)
+    const handleMouseLeave = () => {
+      isVisibleRef.current = false
+      lastTargetRef.current = null
+      setIsVisible(false)
+    }
+    const handleMouseEnter = () => {
+      isVisibleRef.current = true
+      setIsVisible(true)
+    }
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true })
     window.addEventListener("mousedown", handleMouseDown)
@@ -81,7 +94,7 @@ export default function UfoCursor() {
       document.removeEventListener("mouseleave", handleMouseLeave)
       document.removeEventListener("mouseenter", handleMouseEnter)
     }
-  }, [mouseX, mouseY, isVisible])
+  }, [mouseX, mouseY])
 
   // Jangan render jika preferensi reduced motion aktif atau di perangkat sentuh murni
   if (reduceMotion || isTouchDevice) return null

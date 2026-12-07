@@ -1,4 +1,4 @@
-import { m, useReducedMotion } from "framer-motion"
+import { m, useInView, useReducedMotion } from "framer-motion"
 import { useEffect, useRef } from "react"
 
 interface CatProps {
@@ -6,20 +6,29 @@ interface CatProps {
 }
 
 export default function Cat({ className }: CatProps = {}) {
+  const svgRef = useRef<SVGSVGElement>(null)
   const headRef = useRef<SVGGElement>(null)
   const reducedMotion = useReducedMotion()
+  const isInView = useInView(svgRef, { margin: "100px 0px" })
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (mediaQuery.matches) return
+    if (reducedMotion || !isInView) return
 
-    let animationFrameId: number
+    let animationFrameId = 0
+    let rafActive = false
     let targetX = 0
     let targetY = 0
     let targetRot = 0
     let currentX = 0
     let currentY = 0
     let currentRot = 0
+
+    const scheduleFrame = () => {
+      if (!rafActive) {
+        rafActive = true
+        animationFrameId = requestAnimationFrame(animate)
+      }
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!headRef.current) return
@@ -36,12 +45,14 @@ export default function Cat({ className }: CatProps = {}) {
       targetX = Math.max(-12, Math.min(12, (dx / maxDistX) * 12))
       targetY = Math.max(-8, Math.min(8, (dy / maxDistY) * 8))
       targetRot = Math.max(-8, Math.min(8, (dx / maxDistX) * 8))
+      scheduleFrame()
     }
 
     const handleMouseLeave = () => {
       targetX = 0
       targetY = 0
       targetRot = 0
+      scheduleFrame()
     }
 
     const animate = () => {
@@ -51,26 +62,34 @@ export default function Cat({ className }: CatProps = {}) {
 
       if (headRef.current) {
         headRef.current.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${currentRot}deg)`
-        headRef.current.style.transformBox = "fill-box"
-        headRef.current.style.transformOrigin = "center"
+      }
+
+      const isSettled =
+        Math.abs(targetX - currentX) < 0.03 &&
+        Math.abs(targetY - currentY) < 0.03 &&
+        Math.abs(targetRot - currentRot) < 0.03
+
+      if (isSettled) {
+        rafActive = false
+        return
       }
 
       animationFrameId = requestAnimationFrame(animate)
     }
 
-    window.addEventListener("mousemove", handleMouseMove)
+    window.addEventListener("mousemove", handleMouseMove, { passive: true })
     document.addEventListener("mouseleave", handleMouseLeave)
-    animationFrameId = requestAnimationFrame(animate)
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove)
       document.removeEventListener("mouseleave", handleMouseLeave)
-      cancelAnimationFrame(animationFrameId)
+      if (animationFrameId) cancelAnimationFrame(animationFrameId)
     }
-  }, [])
+  }, [isInView, reducedMotion])
 
   return (
     <svg
+      ref={svgRef}
       className={className}
       width={className ? undefined : "320"}
       height={className ? undefined : "489"}
@@ -84,11 +103,11 @@ export default function Cat({ className }: CatProps = {}) {
         {/* TAIL — whole tail rotates around its base hinge (origin in tail-local coords) */}
                 <g id="tail" transform="translate(320, 90)">
                   <m.g
-                    animate={{ rotate: reducedMotion ? 0 : [-20, 4] }}
+                    animate={{ rotate: reducedMotion || !isInView ? 0 : [-20, 4] }}
                     transition={{
-                      duration: reducedMotion ? 0 : 2.2,
+                      duration: reducedMotion || !isInView ? 0 : 2.2,
                       ease: "easeInOut",
-                      repeat: Infinity,
+                      repeat: reducedMotion || !isInView ? 0 : Infinity,
                       repeatType: "mirror",
                     }}
                     style={{

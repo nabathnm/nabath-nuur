@@ -3,6 +3,7 @@
 import {
   animate,
   m,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useTransform,
@@ -93,6 +94,7 @@ export default function ScrollMaskCard({
 }: ScrollMaskCardProps) {
   const frameRef = useRef<HTMLDivElement>(null)
   const reduceMotion = useReducedMotion()
+  const isInView = useInView(frameRef, { margin: "100px 0px" })
 
   const baseSize = (fW: number, fH: number) => {
     const width = Math.min(
@@ -126,8 +128,8 @@ export default function ScrollMaskCard({
   const float = useMotionValue(-5)
 
   useEffect(() => {
-    if (reduceMotion) {
-      float.set(0)
+    if (reduceMotion || !isInView) {
+      if (reduceMotion) float.set(0)
       return undefined
     }
 
@@ -137,7 +139,7 @@ export default function ScrollMaskCard({
       ease: "easeInOut",
     })
     return () => controls.stop()
-  }, [float, reduceMotion])
+  }, [float, reduceMotion, isInView])
 
   /* ---------- scroll-driven values ---------- */
 
@@ -242,6 +244,7 @@ export default function ScrollMaskCard({
               alt={imageAlt}
               draggable={false}
               loading="eager"
+              decoding="async"
               crossOrigin="anonymous"
               className="h-full w-full object-cover"
               onError={(e) => {
