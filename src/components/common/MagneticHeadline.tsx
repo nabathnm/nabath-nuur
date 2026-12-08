@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface HeadlineWord {
   text: string;
@@ -161,14 +161,14 @@ export default function MagneticHeadline({ className = "" }: { className?: strin
     return () => window.removeEventListener("resize", checkIsDesktop);
   }, []);
 
-  const registerChar = useRef((controller: CharController) => {
+  const registerChar = useCallback((controller: CharController) => {
     controllersRef.current.push(controller);
     hasCachedRef.current = false;
     return () => {
       controllersRef.current = controllersRef.current.filter((c) => c !== controller);
       hasCachedRef.current = false;
     };
-  }).current;
+  }, []);
 
   // Measure and cache neutral rest coordinates of each character
   const refreshCenters = () => {
