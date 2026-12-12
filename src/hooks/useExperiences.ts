@@ -4,6 +4,7 @@ import type { Experience } from "../models/experience"
 export const FALLBACK_EXPERIENCES: Experience[] = [
   {
     id: 1,
+    image: "",
     role: "Mobile Engineer",
     company: "Raion Community",
     start: "2026",
@@ -18,6 +19,7 @@ export const FALLBACK_EXPERIENCES: Experience[] = [
   },
   {
     id: 2,
+    image: "",
     role: "Frontend Developer",
     company: "Raion Community",
     start: "2026",
@@ -32,6 +34,7 @@ export const FALLBACK_EXPERIENCES: Experience[] = [
   },
   {
     id: 3,
+    image: "",
     role: "Assistant Practicum",
     company: "Faculty of Computer Science",
     start: "2026",
@@ -46,6 +49,7 @@ export const FALLBACK_EXPERIENCES: Experience[] = [
   },
   {
     id: 4,
+    image: "",
     role: "Public Relations Staff",
     company: "UKM Tapak Suci",
     start: "2025",

@@ -42,6 +42,7 @@ function mapProjectRow(row: Record<string, unknown>) {
 }
 
 function mapExperienceRow(row: Record<string, unknown>) {
+  const imageValue = row.image ?? row.image_url
   return {
     id: Number(row.id ?? 0),
     role: String(row.role ?? ""),
@@ -50,6 +51,7 @@ function mapExperienceRow(row: Record<string, unknown>) {
     end: String(row.end ?? ""),
     description: String(row.description ?? ""),
     tasks: parseJsonArray(row.tasks),
+    image: imageValue ? String(imageValue) : "",
   }
 }
 
