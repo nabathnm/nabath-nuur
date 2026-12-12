@@ -11,6 +11,7 @@ export interface ExperienceRow {
 
 // Representasi data bersih untuk konsumsi UI (setelah tasks diparse ke array)
 export interface Experience {
+  image: string;
   id: number;
   role: string;
   company: string;
