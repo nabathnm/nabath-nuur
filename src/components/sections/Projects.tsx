@@ -11,7 +11,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 import Snap from "lenis/snap"
 import { useProjects } from "../../hooks/useProjects"
@@ -50,7 +50,7 @@ const PROJECT_SNAP_CONFIG = {
    PROJECTS HEADER (Bouncing Text)
 ====================================================== */
 
-function ProjectsHeader({ count, reduce }: { count: number; reduce: boolean }) {
+function ProjectsHeader({ count }: { count: number }) {
   return (
     <header className="relative z-10 flex min-h-[70dvh] flex-col justify-between overflow-hidden pt-(--section-header-top) pb-6 sm:pb-8">
       {/* Subtle atmospheric glow for full-viewport balance */}
@@ -361,7 +361,7 @@ function ProjectList({
 ====================================================== */
 
 export default function Projects() {
-  const { projects, totalCount, loading, error } = useProjects(HOME_PROJECT_LIMIT)
+  const { projects, loading, error } = useProjects(HOME_PROJECT_LIMIT)
   const reduce = useReducedMotion() ?? false
   const lenis = useLenis()
 
@@ -432,7 +432,7 @@ export default function Projects() {
       id="projects"
       className="bg-transparent"
     >
-      <ProjectsHeader count={projects.length} reduce={reduce} />
+      <ProjectsHeader count={projects.length} />
 
       <ProjectList
         projects={projects}

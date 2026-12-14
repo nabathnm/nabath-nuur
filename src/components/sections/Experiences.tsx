@@ -1,13 +1,10 @@
-import { SectionMascot } from "@/components/common/SectionMascot";
-import { Container, Section, SectionMiniHeader } from "@/components/layout/Container";
+import { Container, Section } from "@/components/layout/Container";
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useExperiences } from "@/hooks/useExperiences";
 import { useLenis } from "@/lib/lenis";
 import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Snap from "lenis/snap";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BouncingText, BouncingTextGroup } from "../ui/bouncing-text";
-import cat3Img from "../sticker/cat3.webp";
 import { StackCard } from "../common/StackCard";
 import { EXPERIENCE_SNAP_CONFIG } from "@/config/experience-snap";
 
