@@ -272,13 +272,13 @@ useEffect(() => {
                             </div>
                             </div>
 
-                            <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-8 xl:gap-12 2xl:gap-16">
+                            <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-5 lg:gap-8 xl:gap-12 2xl:gap-16">
                                 {/* LEFT — desktop experience list */}
                                 <div
     role="tablist"
     aria-label="Experiences list"
     aria-orientation="vertical"
-    className="hidden flex-col justify-center lg:col-span-6 lg:flex"
+    className="hidden flex-col justify-center lg:col-span-2 lg:flex"
 >
     {experiences.map((experience, index) => {
         const active = experience.id === activeId;
@@ -367,7 +367,7 @@ useEffect(() => {
 
 
                                 {/* RIGHT — scroll-driven card stack */}
-                                <div className="lg:col-span-6">
+                                <div className="lg:col-span-3">
                                     <div className="relative w-full pt-9 sm:pt-10">
                                         <div className="relative h-[450px] w-full sm:h-[480px] lg:h-[clamp(440px,54dvh,540px)]">
                                             {experiences.map((experience, index) => (
