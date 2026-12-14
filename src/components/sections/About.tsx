@@ -115,9 +115,9 @@ const PROFILE: {
   bio: "An IT student who enjoys turning ideas into clean, fast and accessible interfaces — from the first sketch to the last pixel of polish.",
   focus: ["Frontend", "UI Motion", "Web Performance", "Databases"],
   socials: [
-    { label: "GitHub", href: "https://github.com/username", Icon: GithubIcon },
-    { label: "Instagram", href: "https://instagram.com/username", Icon: InstagramIcon },
-    { label: "LinkedIn", href: "https://linkedin.com/in/username", Icon: LinkedinIcon },
+    { label: "GitHub", href: "https://github.com/nabathnm/", Icon: GithubIcon },
+    { label: "Instagram", href: "https://www.instagram.com/nabath.nm", Icon: InstagramIcon },
+    { label: "LinkedIn", href: "https://linkedin.com/in/nabath-nuur", Icon: LinkedinIcon },
     { label: "Email", href: "mailto:you@email.com", Icon: Mail },
   ],
 }

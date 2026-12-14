@@ -3,7 +3,7 @@ import { Container, Section, SectionMiniHeader } from "@/components/layout/Conta
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useExperiences } from "@/hooks/useExperiences";
 import { useLenis } from "@/lib/lenis";
-import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Snap from "lenis/snap";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BouncingText, BouncingTextGroup } from "../ui/bouncing-text";
@@ -206,13 +206,13 @@ useEffect(() => {
 
                 {/* STICKY STAGE */}
                 <div className="sticky top-0 flex h-dvh w-full flex-col justify-between overflow-hidden pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10">
-                    <SectionMiniHeader
+                    {/* <SectionMiniHeader
                         label="Experiences"
                         count={experiences.length}
                         className="relative z-10 mb-8"
-                    />
+                    /> */}
 
-                          <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
+                          {/* <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
                             <BouncingTextGroup className="max-w-[75%] md:max-w-[70%]">
                               <BouncingText intensity="subtle" duration={0.82} stagger={0.055} tempo="varied" className="w-240">
                                 Professional journey and
@@ -222,139 +222,165 @@ useEffect(() => {
                               </BouncingText>
                             </BouncingTextGroup>
 
-                            {/* Absolute Cat 3 di sebelah kanan title */}
                             <SectionMascot src={cat3Img} duration={4.6} rotateRange={[1, -2.5, 1]} />
-                          </Container>
+                          </Container> */}
 
                           
 
                     <Container className="relative z-10 my-auto">
                             {/* MOBILE / TABLET TABS (< lg) */}
 
-<div className="relative mb-6 lg:hidden">
-  {/* Garis atas & bawah */}
-  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                            <div className="relative mb-6 lg:hidden">
+                            {/* Garis atas & bawah */}
+                            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-  {/* Fade kiri & kanan */}
-  <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#0b0d12] to-transparent" />
-  <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#0b0d12] to-transparent" />
+                            {/* Fade kiri & kanan */}
+                            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#0b0d12] to-transparent" />
+                            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#0b0d12] to-transparent" />
 
-  <div
-    ref={tabsRef}
-    role="tablist"
-    aria-label="Experiences navigation tabs"
-    className="no-scrollbar flex items-center gap-1 overflow-x-auto scroll-smooth px-4 py-2.5"
-  >
-    {experiences.map((experience, index) => {
-      const active = experience.id === activeId;
-      return (
-        <button
-          key={experience.id}
-          type="button"
-          role="tab"
-          aria-selected={active}
-          aria-label={`Experience ${index + 1}: ${experience.role} at ${experience.company}`}
-          tabIndex={active ? 0 : -1}
-          onClick={() => scrollToExperience(index)}
-          className={`group relative flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#88C0D0]/60 ${
-            active
-              ? "bg-[#88C0D0]/10 text-white"
-              : "text-white/40 hover:bg-white/[0.03] hover:text-white/70"
-          }`}
-        >
-          {/* Ikon: lebar beranimasi agar tidak loncat */}
-          <span
-            className={`grid transition-all duration-300 ease-out ${
-              active
-                ? "mr-1.5 grid-cols-[1fr] opacity-100"
-                : "mr-0 grid-cols-[0fr] opacity-0"
-            }`}
-          >
-            <span className="overflow-hidden">
-              <CatHeadPointer className="h-3.5 w-3.5 shrink-0" />
-            </span>
-          </span>
+                            <div
+                                ref={tabsRef}
+                                role="tablist"
+                                aria-label="Experiences navigation tabs"
+                                className="no-scrollbar flex items-center gap-1 overflow-x-auto scroll-smooth px-4 py-2.5"
+                            >
+                                {experiences.map((experience, index) => {
+                                const active = experience.id === activeId;
+                                return (
+                                    <button
+                                    key={experience.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={active}
+                                    aria-label={`Experience ${index + 1}: ${experience.role} at ${experience.company}`}
+                                    tabIndex={active ? 0 : -1}
+                                    onClick={() => scrollToExperience(index)}
+                                    className={`group relative flex shrink-0 items-center whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[#88C0D0]/60 ${
+                                        active
+                                        ? "bg-[#88C0D0]/10 text-white"
+                                        : "text-white/40 hover:bg-white/[0.03] hover:text-white/70"
+                                    }`}
+                                    >
+                                    {/* Ikon: lebar beranimasi agar tidak loncat */}
+                                    <span
+                                        className={`grid transition-all duration-300 ease-out ${
+                                        active
+                                            ? "mr-1.5 grid-cols-[1fr] opacity-100"
+                                            : "mr-0 grid-cols-[0fr] opacity-0"
+                                        }`}
+                                    >
+                                        <span className="overflow-hidden">
+                                        <CatHeadPointer className="h-3.5 w-3.5 shrink-0" />
+                                        </span>
+                                    </span>
 
-          <span>{experience.company}</span>
+                                    <span>{experience.company}</span>
 
-          {/* Indikator garis bawah */}
-          <span
-            className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-center bg-[#88C0D0] transition-transform duration-300 ease-out ${
-              active ? "scale-x-100" : "scale-x-0"
-            }`}
-          />
-        </button>
-      );
-    })}
-  </div>
-</div>
+                                    {/* Indikator garis bawah */}
+                                    <span
+                                        className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-center bg-[#88C0D0] transition-transform duration-300 ease-out ${
+                                        active ? "scale-x-100" : "scale-x-0"
+                                        }`}
+                                    />
+                                    </button>
+                                );
+                                })}
+                            </div>
+                            </div>
 
                             <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-8 xl:gap-12 2xl:gap-16">
                                 {/* LEFT — desktop experience list */}
                                 <div
-                                    role="tablist"
-                                    aria-label="Experiences list"
-                                    aria-orientation="vertical"
-                                    className="hidden flex-col justify-center lg:col-span-6 lg:flex"
+    role="tablist"
+    aria-label="Experiences list"
+    aria-orientation="vertical"
+    className="hidden flex-col justify-center lg:col-span-6 lg:flex"
+>
+    {experiences.map((experience, index) => {
+        const active = experience.id === activeId;
+
+        return (
+            <button
+                key={experience.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Experience ${index + 1}: ${experience.role} at ${experience.company}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => scrollToExperience(index)}
+                className="group relative flex w-full items-center border-t border-white/[0.06] py-4 text-left transition-colors duration-300 last:border-b focus:outline-none"
+            >
+                <div className="flex w-full items-center gap-6">
+                    {/* Active indicator */}
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+                        {active && (
+                            <m.div
+                                layoutId="activeExperienceIndicator"
+                                transition={
+                                    reduce
+                                        ? { duration: 0 }
+                                        : {
+                                              type: "spring",
+                                              stiffness: 380,
+                                              damping: 30,
+                                          }
+                                }
+                            >
+                                <CatHeadPointer className="h-16 w-16 drop-shadow-[0_2px_10px_rgba(136,192,208,0.2)]" />
+                            </m.div>
+                        )}
+                    </div>
+
+                    {/* Company & Role */}
+                    <div className="min-w-0 flex-1">
+                        <span
+                            className={`block truncate text-5xl font-semibold tracking-tight transition-colors duration-300 ${
+                                active
+                                    ? "text-white"
+                                    : "text-white/35 group-hover:text-white/70"
+                            }`}
+                        >
+                            {experience.company}
+                        </span>
+
+                        <AnimatePresence initial={false}>
+                            {active && (
+                                <m.div
+                                    key="role"
+                                    initial={
+                                        reduce
+                                            ? { opacity: 1, height: "auto" }
+                                            : { opacity: 0, height: 0, y: -6 }
+                                    }
+                                    animate={{ opacity: 1, height: "auto", y: 0 }}
+                                    exit={
+                                        reduce
+                                            ? { opacity: 0, height: 0 }
+                                            : { opacity: 0, height: 0, y: -6 }
+                                    }
+                                    transition={
+                                        reduce
+                                            ? { duration: 0 }
+                                            : {
+                                                  duration: 0.3,
+                                                  ease: [0.22, 1, 0.36, 1],
+                                              }
+                                    }
+                                    className="overflow-hidden"
                                 >
-                                {experiences.map((experience, index) => {
-                                    const active = experience.id === activeId;
-
-                                    return (
-                                        <button
-                                            key={experience.id}
-                                            type="button"
-                                            role="tab"
-                                            aria-selected={active}
-                                            aria-label={`Experience ${index + 1}: ${experience.role} at ${experience.company}`}
-                                            tabIndex={active ? 0 : -1}
-                                            onClick={() => scrollToExperience(index)}
-                                            className="group relative flex w-full items-center py-3 text-left transition-colors duration-300 focus:outline-none "
-                                        >
-                                            <div className="flex items-center gap-6">
-                                                {/* Active indicator */}
-                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center">
-                                                    {active && (
-                                                        <m.div
-                                                            layoutId="activeExperienceIndicator"
-                                                            transition={
-                                                                reduce
-                                                                    ? { duration: 0 }
-                                                                    : {
-                                                                        type: "spring",
-                                                                        stiffness: 380,
-                                                                        damping: 30,
-                                                                    }
-                                                            }
-                                                        >
-                                                            <CatHeadPointer className="h-16 w-16 drop-shadow-[0_2px_10px_rgba(136,192,208,0.2)]" />
-                                                        </m.div>
-                                                    )}
-                                                </div>
-
-                                                {/* Company & Role */}
-                                                <div className="min-w-0">
-                                                    <span
-                                                        className={`block truncate font-semibold tracking-tight transition-all duration-300 text-5xl border-t border-white/[0.06] ${
-                                                            active
-                                                                ? "text-white"
-                                                                : "text-white/35 group-hover:text-white/70"
-                                                        }`}
-                                                    >
-                                                        {experience.company}
-                                                    </span>
-                                                    {active && (
-                                                        <span className="block text-xl font-medium text-[#88C0D0] transition-opacity duration-300">
-                                                            {experience.role}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </button>
-                                    );
-                                })}
-                            </div>
+                                    <span className="block pt-1 text-xl font-medium text-[#88C0D0]">
+                                        {experience.role}
+                                    </span>
+                                </m.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+                </div>
+            </button>
+        );
+    })}
+</div>
 
 
                                 {/* RIGHT — scroll-driven card stack */}

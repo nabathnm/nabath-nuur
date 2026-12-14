@@ -62,17 +62,17 @@ export default function Footer() {
   const socials = [
     {
       name: "GitHub",
-      href: "https://github.com/",
+      href: "https://github.com/nabathnm/",
       icon: GithubIcon,
     },
     {
       name: "LinkedIn",
-      href: "https://linkedin.com/",
+      href: "https://linkedin.com/in/nabath-nuur",
       icon: LinkedinIcon,
     },
     {
       name: "Instagram",
-      href: "https://instagram.com/",
+      href: "https://www.instagram.com/nabath.nm",
       icon: InstagramIcon,
     },
     {

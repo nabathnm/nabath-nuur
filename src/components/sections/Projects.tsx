@@ -426,13 +426,10 @@ export default function Projects() {
             e.preventDefault()
             navigate("/projects")
           }}
-          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#88C0D0]/50 hover:bg-[#88C0D0]/12 hover:shadow-[0_16px_40px_rgba(136,192,208,0.2)]"
+          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.1)] backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#88C0D0]/50 hover:bg-[#88C0D0]/12 hover:shadow-[0_16px_40px_rgba(136,192,208,0.1)]"
         >
           <span>View All Projects</span>
-          <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs text-[#88C0D0]">
-            {pad(totalCount)}
-          </span>
-          <ArrowUpRight className="h-4 w-4 text-[#88C0D0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 text-[#88C0D0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       </Container>
     </Section>
