@@ -296,7 +296,7 @@ export default function Tools() {
       />
 
       {/* ── Title ── */}
-      <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
+      <Container className="relative z-10 mb-0 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem] pt-20">
         <BouncingTextGroup className="max-w-[75%] md:max-w-[70%]">
           <BouncingText intensity="subtle" duration={0.80} stagger={0.055} tempo="varied" className="w-240">
             Technologies used across
@@ -307,7 +307,10 @@ export default function Tools() {
         </BouncingTextGroup>
 
         {/* Absolute Cat 2 di sebelah kanan title */}
-        <SectionMascot src={cat2Img} rotateRange={[-1, 2.5, -1]} />
+        <div className="pt-14">
+
+        <SectionMascot src={cat2Img} rotateRange={[0, 9, 0]} />
+        </div>
       </Container>
 
       {/* ── Marquee stage (full-bleed) ── */}

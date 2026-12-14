@@ -440,13 +440,6 @@ export default function HeroModularGrid({
           HAIRLINE_CELL
         )}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none mb-2.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.24em] text-white/25"
-        >
-          <span>CONSOLE // TELEMETRY</span>
-          <span className="text-[#88C0D0]/60">LIVE</span>
-        </span>
         <div className="w-full">{terminal}</div>
       </div>
 

@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { StackCard } from "../common/StackCard";
 import { EXPERIENCE_SNAP_CONFIG } from "@/config/experience-snap";
 
+const HAIRLINE_CELL = "shadow-[inset_-1px_-1px_0_0_rgba(255,255,255,0.06)]";
+
 export default function Experiences() {
     const { experiences } = useExperiences();
     const lenis = useLenis();
@@ -84,13 +86,10 @@ useEffect(() => {
         }
     });
 
-    // Lenis proximity snap with 2 distinct instances:
-    // 1. Regular cards (0 to N-2): standard immersive snap (40% reach, 1.35s duration)
-    // 2. Last card (N-1): gentle, lightweight snap (12% reach, 0.65s duration) so user isn't trapped
+    // Lenis proximity snap for regular cards (0 to N-2); last card has no snap so user can scroll freely to Footer
     useEffect(() => {
         if (!lenis || reduce || experiences.length <= 1) return;
 
-        // Instance 1: Default snap for regular cards
         const defaultSnap = new Snap(lenis, {
             type: "proximity",
             distanceThreshold: EXPERIENCE_SNAP_CONFIG.distanceThreshold,
@@ -99,31 +98,16 @@ useEffect(() => {
             debounce: EXPERIENCE_SNAP_CONFIG.debounce,
         });
 
-        // Instance 2: Subtle snap for the last card
-        const lastSnap = new Snap(lenis, {
-            type: "proximity",
-            distanceThreshold: EXPERIENCE_SNAP_CONFIG.lastCard.distanceThreshold,
-            duration: EXPERIENCE_SNAP_CONFIG.lastCard.duration,
-            easing: EXPERIENCE_SNAP_CONFIG.easing,
-            debounce: EXPERIENCE_SNAP_CONFIG.lastCard.debounce,
-        });
-
         const section = trackRef.current;
         if (section) {
             const defaultPoints = section.querySelectorAll<HTMLElement>('[data-experience-snap="default"]');
             if (defaultPoints.length > 0) {
                 defaultSnap.addElements(Array.from(defaultPoints), { align: "start" });
             }
-
-            const lastPoint = section.querySelector<HTMLElement>('[data-experience-snap="last"]');
-            if (lastPoint) {
-                lastSnap.addElement(lastPoint, { align: "start" });
-            }
         }
 
         return () => {
             defaultSnap.destroy();
-            lastSnap.destroy();
         };
     }, [lenis, reduce, experiences]);
 
@@ -180,21 +164,30 @@ useEffect(() => {
             aria-labelledby="experiences-heading"
             className="bg-[#2E3440]"
         >
-            <SectionEditorialHeader
-                label="Experiences"
-                count={experiences.length}
-                title="Work Experiences"
-                headingId="experiences-heading"
-                subtitle={
-                    <>
-                        Professional journey and roles I&apos;ve contributed to in{" "}
-                        <span className="text-[#88C0D0]">software engineering</span>.
-                    </>
-                }
-            />
+            <div className="grid w-full grid-cols-1 border-t border-l border-white/[0.06] lg:grid-cols-[minmax(16px,0.24fr)_7.12fr_minmax(16px,0.24fr)]">
+                {/* Header Row */}
+                <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
+                <div className={`min-w-0 ${HAIRLINE_CELL}`}>
+                    <SectionEditorialHeader
+                        label="Experiences"
+                        count={experiences.length}
+                        title="Work Experiences"
+                        headingId="experiences-heading"
+                        subtitle={
+                            <>
+                                Professional journey and roles I&apos;ve contributed to in{" "}
+                                <span className="text-[#88C0D0]">software engineering</span>.
+                            </>
+                        }
+                    />
+                </div>
+                <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
 
-            {/* SCROLL TRACK */}
-            <div ref={trackRef} style={{ height: trackHeight }} className="relative z-10">
+                {/* Sticky Scroll Track Row */}
+                <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
+                <div className={`min-w-0 ${HAIRLINE_CELL}`}>
+                    {/* SCROLL TRACK */}
+                    <div ref={trackRef} style={{ height: trackHeight }} className="relative z-10">
                 {/* Snap targets (consumed by Lenis Snap) */}
                 <div
                     aria-hidden="true"
@@ -393,6 +386,9 @@ useEffect(() => {
                             </div>
                     </Container>
                 </div>
+            </div>
+                </div>
+                <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
             </div>
         </Section>
     );

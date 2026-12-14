@@ -31,6 +31,7 @@ const HOME_PROJECT_LIMIT = 3
 
 
 const IMAGE_REVEAL_OFFSET = "60%"
+const HAIRLINE_CELL = "shadow-[inset_-1px_-1px_0_0_rgba(255,255,255,0.06)]"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
@@ -296,16 +297,27 @@ function ProjectList({
   reduce: boolean
 }) {
   return (
-    <Container variant="full" className="relative z-10">
+    <>
       {projects.map((project, index) => (
-        <ProjectPanel
-          key={project.id}
-          project={project}
-          index={index}
-          reduce={reduce}
-        />
+        <div key={project.id} className="contents">
+          <div
+            aria-hidden="true"
+            className={`hidden lg:block ${HAIRLINE_CELL}`}
+          />
+          <div className={`min-w-0 ${HAIRLINE_CELL}`}>
+            <ProjectPanel
+              project={project}
+              index={index}
+              reduce={reduce}
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className={`hidden lg:block ${HAIRLINE_CELL}`}
+          />
+        </div>
       ))}
-    </Container>
+    </>
   )
 }
 
@@ -385,37 +397,49 @@ export default function Projects() {
       id="projects"
       className="bg-transparent"
     >
-      <SectionEditorialHeader
-        label="Projects"
-        count={projects.length}
-        title="Selected Project"
-        subtitle={
-          <>
-            A selection of projects I&apos;ve built while exploring{" "}
-            <span className="text-[#88C0D0]">software engineering</span>.
-          </>
-        }
-      />
+      <div className="grid w-full grid-cols-1 border-t border-l border-white/[0.06] lg:grid-cols-[minmax(16px,0.24fr)_7.12fr_minmax(16px,0.24fr)]">
+        {/* Header Row */}
+        <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
+        <div className={`min-w-0 ${HAIRLINE_CELL}`}>
+          <SectionEditorialHeader
+            label="Projects"
+            count={projects.length}
+            title="Selected Project"
+            subtitle={
+              <>
+                A selection of projects I&apos;ve built while exploring{" "}
+                <span className="text-[#88C0D0]">software engineering</span>.
+              </>
+            }
+          />
+        </div>
+        <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
 
-      <ProjectList
-        projects={projects}
-        reduce={reduce}
-      />
+        {/* Project Rows */}
+        <ProjectList
+          projects={projects}
+          reduce={reduce}
+        />
 
-      {/* CTA ke halaman All Projects */}
-      <Container className="relative z-10 mt-6 flex justify-center pb-8 md:mt-10">
-        <a
-          href="/projects"
-          onClick={(e) => {
-            e.preventDefault()
-            navigate("/projects")
-          }}
-          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.1)] backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#88C0D0]/50 hover:bg-[#88C0D0]/12 hover:shadow-[0_16px_40px_rgba(136,192,208,0.1)]"
-        >
-          <span>View All Projects</span>
-            <ArrowUpRight className="h-4 w-4 text-[#88C0D0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
-      </Container>
+        {/* CTA Row */}
+        <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
+        <div className={`min-w-0 py-10 md:py-12 ${HAIRLINE_CELL}`}>
+          <Container className="relative z-10 flex justify-center">
+            <a
+              href="/projects"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate("/projects")
+              }}
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.1)] backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#88C0D0]/50 hover:bg-[#88C0D0]/12 hover:shadow-[0_16px_40px_rgba(136,192,208,0.1)]"
+            >
+              <span>View All Projects</span>
+              <ArrowUpRight className="h-4 w-4 text-[#88C0D0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </Container>
+        </div>
+        <div aria-hidden="true" className={`hidden lg:block ${HAIRLINE_CELL}`} />
+      </div>
     </Section>
   )
 }
