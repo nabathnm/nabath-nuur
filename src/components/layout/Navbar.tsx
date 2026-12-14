@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { m } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { useLenis } from "@/lib/lenis"
+import { navigate, useRoute } from "@/lib/router"
 import Glass from "@/components/ui/glass"
 
 const navItems = [
@@ -15,15 +16,20 @@ const navItems = [
 
 export default function Navbar() {
   const lenis = useLenis()
+  const { route } = useRoute()
   const [activeSection, setActiveSection] = useState("home")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+  const currentActiveSection = route === "/projects" ? "projects" : activeSection
 
   // Handle scroll effects & active section detection
   useEffect(() => {
     function handleScroll({ scroll }: { scroll: number }) {
       const currentScroll = scroll ?? window.scrollY
       setScrolled(currentScroll > 20)
+
+      if (route === "/projects") return
 
       // Jika user sudah berada di paling bawah dokumen, pilih Contact
       if (
@@ -60,7 +66,7 @@ export default function Navbar() {
     return () => {
       if (lenis) lenis.off("scroll", handleScroll)
     }
-  }, [lenis])
+  }, [lenis, route])
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -68,6 +74,25 @@ export default function Navbar() {
   ) => {
     e.preventDefault()
     const targetId = href.replace("#", "")
+
+    if (route === "/projects") {
+      setMobileMenuOpen(false)
+      if (targetId === "projects") {
+        if (lenis) {
+          lenis.scrollTo(0, { duration: 0.9 })
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        }
+        return
+      }
+      if (targetId === "home") {
+        navigate("/")
+        return
+      }
+      navigate("/", targetId)
+      return
+    }
+
     setActiveSection(targetId)
 
     if (targetId === "home") {
@@ -124,7 +149,7 @@ export default function Navbar() {
           {/* Desktop Links */}
           <div className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "")
+              const isActive = currentActiveSection === item.href.replace("#", "")
               return (
                 <a
                   key={item.name}
@@ -171,7 +196,7 @@ export default function Navbar() {
           <Glass rounded="rounded-3xl" />
           <div className="relative z-10 flex flex-col gap-3">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.replace("#", "")
+              const isActive = currentActiveSection === item.href.replace("#", "")
               return (
                 <a
                   key={item.name}

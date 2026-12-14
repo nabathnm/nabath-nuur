@@ -1,7 +1,9 @@
 "use client"
 
 import { Container, Section, SectionMiniHeader } from "@/components/layout/Container"
+import { getProjectTheme } from "@/config/project-theme"
 import { useLenis } from "@/lib/lenis"
+import { navigate } from "@/lib/router"
 import {
   m,
   useMotionTemplate,
@@ -9,6 +11,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 import Snap from "lenis/snap"
 import { useProjects } from "../../hooks/useProjects"
@@ -23,42 +26,7 @@ import TextRoll from "../ui/text-roll"
 type Project = ReturnType<typeof useProjects>["projects"][number]
 
 const MAX_FEATURES = 4
-
-/** Ambient glow and shadow palettes mirroring Divider Cards aesthetic */
-const PROJECT_GLOW_THEMES = [
-  {
-    border: "border-white/15 hover:border-[#88C0D0]/40",
-    shadow:
-      "shadow-[0_24px_50px_rgba(0,0,0,0.45),0_0_35px_rgba(136,192,208,0.08)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.55),0_0_45px_rgba(136,192,208,0.22)]",
-    orb: "bg-[#88C0D0]/20",
-    backglow: "from-[#88C0D0]/12 via-transparent to-[#5E81AC]/10",
-    accent: "#88C0D0",
-  },
-  {
-    border: "border-white/15 hover:border-[#A3BE8C]/40",
-    shadow:
-      "shadow-[0_24px_50px_rgba(0,0,0,0.45),0_0_35px_rgba(163,190,140,0.08)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.55),0_0_45px_rgba(163,190,140,0.22)]",
-    orb: "bg-[#A3BE8C]/20",
-    backglow: "from-[#A3BE8C]/12 via-transparent to-[#8FBCBB]/10",
-    accent: "#A3BE8C",
-  },
-  {
-    border: "border-white/15 hover:border-[#EBCB8B]/40",
-    shadow:
-      "shadow-[0_24px_50px_rgba(0,0,0,0.45),0_0_35px_rgba(235,203,139,0.08)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.55),0_0_45px_rgba(235,203,139,0.22)]",
-    orb: "bg-[#EBCB8B]/20",
-    backglow: "from-[#EBCB8B]/12 via-transparent to-[#D08770]/10",
-    accent: "#EBCB8B",
-  },
-  {
-    border: "border-white/15 hover:border-[#81A1C1]/40",
-    shadow:
-      "shadow-[0_24px_50px_rgba(0,0,0,0.45),0_0_35px_rgba(129,161,193,0.08)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.55),0_0_45px_rgba(129,161,193,0.22)]",
-    orb: "bg-[#81A1C1]/20",
-    backglow: "from-[#81A1C1]/12 via-transparent to-[#5E81AC]/10",
-    accent: "#81A1C1",
-  },
-]
+const HOME_PROJECT_LIMIT = 3
 
 
 const IMAGE_REVEAL_OFFSET = "60%"
@@ -124,14 +92,12 @@ function ProjectsHeader({ count }: { count: number }) {
 interface ProjectPanelProps {
   project: Project
   index: number
-  total: number
   reduce: boolean
 }
 
 function ProjectPanel({
   project,
   index,
-  total: _total,
   reduce,
 }: ProjectPanelProps) {
   const ref = useRef<HTMLElement>(null)
@@ -170,7 +136,7 @@ function ProjectPanel({
 
   /* ---------- PROJECT DATA ---------- */
 
-  const theme = PROJECT_GLOW_THEMES[index % PROJECT_GLOW_THEMES.length]
+  const theme = getProjectTheme(index)
   const features = (project.features ?? []).slice(0, MAX_FEATURES)
   const techStack = project.techStack ?? []
 
@@ -362,7 +328,6 @@ function ProjectList({
           key={project.id}
           project={project}
           index={index}
-          total={projects.length}
           reduce={reduce}
         />
       ))}
@@ -375,7 +340,7 @@ function ProjectList({
 ====================================================== */
 
 export default function Projects() {
-  const { projects, loading, error } = useProjects()
+  const { projects, totalCount, loading, error } = useProjects(HOME_PROJECT_LIMIT)
   const reduce = useReducedMotion() ?? false
   const lenis = useLenis()
 
@@ -452,6 +417,24 @@ export default function Projects() {
         projects={projects}
         reduce={reduce}
       />
+
+      {/* CTA ke halaman All Projects */}
+      <Container className="relative z-10 mt-6 flex justify-center pb-8 md:mt-10">
+        <a
+          href="/projects"
+          onClick={(e) => {
+            e.preventDefault()
+            navigate("/projects")
+          }}
+          className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-[0_12px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-[border-color,background-color,box-shadow] duration-300 hover:border-[#88C0D0]/50 hover:bg-[#88C0D0]/12 hover:shadow-[0_16px_40px_rgba(136,192,208,0.2)]"
+        >
+          <span>View All Projects</span>
+          <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs text-[#88C0D0]">
+            {pad(totalCount)}
+          </span>
+          <ArrowUpRight className="h-4 w-4 text-[#88C0D0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </Container>
     </Section>
   )
 }

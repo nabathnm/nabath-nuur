@@ -1,9 +1,16 @@
 import portfolioData from "virtual:portfolio-data"
 import type { Project } from "../models/project"
 
-export function useProjects() {
+export function useProjects(limit?: number) {
+  const allProjects = portfolioData.projects as Project[]
+  const projects =
+    typeof limit === "number" && limit > 0
+      ? allProjects.slice(0, limit)
+      : allProjects
+
   return {
-    projects: portfolioData.projects as Project[],
+    projects,
+    totalCount: allProjects.length,
     loading: false,
     error: null as string | null,
   }
