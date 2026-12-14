@@ -59,39 +59,38 @@ function RollChar({
     return `${-(slot * 100) / 3}%`;
   });
 
-  return (
-    <span
-      aria-hidden="true"
-      className="relative inline-block h-[1.12em] overflow-hidden align-baseline"
-      style={{ verticalAlign: "baseline" }}
+return (
+  <span
+    aria-hidden="true"
+    className="relative -my-[0.08em] inline-block h-[1.28em] overflow-hidden align-baseline"
+  >
+    <m.span
+      className="flex flex-col will-change-transform"
+      style={{ height: "300%", y }}
     >
-      <m.span
-        className="flex flex-col will-change-transform"
-        style={{ height: "300%", y }}
-      >
-        {/* Slot 1 */}
-        <span className="flex h-1/3 items-center justify-center">
-          <span className="inline-block bg-gradient-to-b from-white via-white/95 to-[#D8DEE9] bg-clip-text text-transparent">
-            {char}
-          </span>
+      {/* Slot 1 */}
+      <span className="flex h-1/3 items-center justify-center">
+        <span className="inline-block bg-gradient-to-b from-white via-white/95 to-[#D8DEE9] bg-clip-text leading-[1.28] text-transparent">
+          {char}
         </span>
+      </span>
 
-        {/* Slot 2 (aksen ice cyan) */}
-        <span className="flex h-1/3 items-center justify-center">
-          <span className="inline-block bg-gradient-to-b from-white via-[#ECEFF4] to-[#88C0D0] bg-clip-text text-transparent">
-            {char}
-          </span>
+      {/* Slot 2 (aksen ice cyan) */}
+      <span className="flex h-1/3 items-center justify-center">
+        <span className="inline-block bg-gradient-to-b from-white via-[#ECEFF4] to-[#88C0D0] bg-clip-text leading-[1.28] text-transparent">
+          {char}
         </span>
+      </span>
 
-        {/* Slot 3: duplikat slot 1 agar loop mulus */}
-        <span className="flex h-1/3 items-center justify-center">
-          <span className="inline-block bg-gradient-to-b from-white via-white/95 to-[#D8DEE9] bg-clip-text text-transparent">
-            {char}
-          </span>
+      {/* Slot 3: duplikat slot 1 agar loop mulus */}
+      <span className="flex h-1/3 items-center justify-center">
+        <span className="inline-block bg-gradient-to-b from-white via-white/95 to-[#D8DEE9] bg-clip-text leading-[1.28] text-transparent">
+          {char}
         </span>
-      </m.span>
-    </span>
-  );
+      </span>
+    </m.span>
+  </span>
+);
 }
 
 /**

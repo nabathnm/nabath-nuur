@@ -11,7 +11,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 import Snap from "lenis/snap"
 import { useProjects } from "../../hooks/useProjects"
@@ -49,39 +49,46 @@ const PROJECT_SNAP_CONFIG = {
    PROJECTS HEADER (Bouncing Text)
 ====================================================== */
 
-function ProjectsHeader({ count }: { count: number }) {
+function ProjectsHeader({ count, reduce }: { count: number; reduce: boolean }) {
   return (
-    <div className="relative z-10 mb-12 md:mb-16">
+    <header className="relative z-10 flex min-h-[70dvh] flex-col justify-between overflow-hidden pt-(--section-header-top) pb-6 sm:pb-8">
+      {/* Subtle atmospheric glow for full-viewport balance */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#88C0D0]/[0.05] blur-3xl sm:h-[30rem] sm:w-[30rem]" />
+      </div>
+
       <SectionMiniHeader
         label="Projects"
         count={count}
-        className="relative z-10 mb-8"
+        className="relative z-10"
       />
 
-      {/* Main Title (TextRoll - 3D Huruf Timbul) */}
-      <Container className="relative flex justify-center pt-8 md:pt-10">
-        <h2 className="text-balance text-center text-[clamp(2.5rem,9.5vw,11rem)] font-black leading-none tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
+      {/* Centered Editorial Stage */}
+      <Container className="relative z-10 my-auto flex flex-col items-center py-8 text-center md:py-10">
+        {/* Main Title (TextRoll - 3D Huruf Timbul) */}
+        <h2 className="text-balance text-center text-[clamp(2.5rem,9.5vw,10rem)] font-black leading-none tracking-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.45)]">
           <TextRoll>Selected Project</TextRoll>
         </h2>
-      </Container>
 
-      {/* Divider: tetap tegas, tapi memudar di ujung dan ada titik aksen di tengah */}
-      <Container className="relative mt-8 md:mt-10">
-        <div className="h-0.75 w-full rounded-full bg-linear-to-r from-transparent via-white/80 to-transparent" />
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#88C0D0] shadow-[0_0_12px_#88C0D0]"
-        />
-      </Container>
+        {/* Divider: tetap tegas, tapi memudar di ujung dan ada titik aksen di tengah */}
+        <div className="relative mt-8 w-full md:mt-10">
+          <div className="h-0.75 w-full rounded-full bg-linear-to-r from-transparent via-white/80 to-transparent" />
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#88C0D0] shadow-[0_0_12px_#88C0D0]"
+          />
+        </div>
 
-      {/* Subtitle */}
-      <Container className="mt-6 flex items-center justify-center text-center md:mt-8">
-        <p className="max-w-4xl text-balance text-[clamp(1rem,2.4vw,2.15rem)] font-semibold leading-snug tracking-wide text-white/70 2xl:max-w-none 2xl:whitespace-nowrap">
+        {/* Subtitle */}
+        <p className="mt-6 max-w-4xl text-balance text-[clamp(1rem,2.4vw,2.15rem)] font-semibold leading-snug tracking-wide text-white/70 md:mt-8 2xl:max-w-none 2xl:whitespace-nowrap">
           A selection of projects I&apos;ve built while exploring{" "}
           <span className="text-[#88C0D0]">software engineering</span>.
         </p>
       </Container>
-    </div>
+    </header>
   )
 }
 
@@ -409,9 +416,9 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      className="bg-transparent pt-(--section-header-top)"
+      className="bg-transparent"
     >
-      <ProjectsHeader count={projects.length} />
+      <ProjectsHeader count={projects.length} reduce={reduce} />
 
       <ProjectList
         projects={projects}
