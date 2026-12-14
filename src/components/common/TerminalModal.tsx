@@ -163,13 +163,13 @@ export default function TerminalModal({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-white/[0.12] bg-[#242933]/65 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45),0_0_40px_rgba(136,192,208,0.06)] font-mono text-xs sm:text-sm text-[#D8DEE9] select-none ${className}`}
+      className={`relative w-full overflow-hidden rounded-2xl border border-white/12 bg-[#242933]/65 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1),0_0_40px_rgba(136,192,208,0.06)] font-mono text-xs sm:text-sm text-[#D8DEE9] select-none ${className}`}
     >
       {/* Specular glass bevel & highlight border layer */}
       <Glass rounded="rounded-2xl" />
 
       {/* Terminal Window Header Bar (Glass Top Bar) */}
-      <div className="relative z-10 flex items-center justify-between overflow-hidden border-b border-white/[0.12] bg-[#2E3440]/45 backdrop-blur-xl px-4 py-3 select-none">
+      <div className="relative z-10 flex items-center justify-between overflow-hidden border-b border-white/10 bg-[#2E3440]/45 backdrop-blur-xl px-4 py-3 select-none">
         {/* Glass reflection and outline effect on top bar */}
         <Glass rounded="rounded-t-2xl" />
 

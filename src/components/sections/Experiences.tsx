@@ -1,4 +1,5 @@
 import { Container, Section } from "@/components/layout/Container";
+import { SectionEditorialHeader } from "@/components/common/SectionEditorialHeader";
 import CatHeadPointer from "@/components/svg/CatHeadPointer";
 import { useExperiences } from "@/hooks/useExperiences";
 import { useLenis } from "@/lib/lenis";
@@ -179,6 +180,19 @@ useEffect(() => {
             aria-labelledby="experiences-heading"
             className="bg-[#2E3440]"
         >
+            <SectionEditorialHeader
+                label="Experiences"
+                count={experiences.length}
+                title="Work Experiences"
+                headingId="experiences-heading"
+                subtitle={
+                    <>
+                        Professional journey and roles I&apos;ve contributed to in{" "}
+                        <span className="text-[#88C0D0]">software engineering</span>.
+                    </>
+                }
+            />
+
             {/* SCROLL TRACK */}
             <div ref={trackRef} style={{ height: trackHeight }} className="relative z-10">
                 {/* Snap targets (consumed by Lenis Snap) */}
@@ -203,27 +217,6 @@ useEffect(() => {
 
                 {/* STICKY STAGE */}
                 <div className="sticky top-0 flex h-dvh w-full flex-col justify-between overflow-hidden pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10">
-                    {/* <SectionMiniHeader
-                        label="Experiences"
-                        count={experiences.length}
-                        className="relative z-10 mb-8"
-                    /> */}
-
-                          {/* <Container className="relative z-10 mb-0 pt-4 text-3xl font-bold leading-[1.12] text-white md:text-5xl lg:text-[4rem]">
-                            <BouncingTextGroup className="max-w-[75%] md:max-w-[70%]">
-                              <BouncingText intensity="subtle" duration={0.82} stagger={0.055} tempo="varied" className="w-240">
-                                Professional journey and
-                              </BouncingText>
-                              <BouncingText intensity="subtle" duration={0.96} stagger={0.046} delayOffset={12} tempo="varied" className="w-240 pt-2">
-                                Work Experiences.
-                              </BouncingText>
-                            </BouncingTextGroup>
-
-                            <SectionMascot src={cat3Img} duration={4.6} rotateRange={[1, -2.5, 1]} />
-                          </Container> */}
-
-                          
-
                     <Container className="relative z-10 my-auto">
                             {/* MOBILE / TABLET TABS (< lg) */}
 
