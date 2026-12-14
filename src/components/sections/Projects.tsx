@@ -15,6 +15,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { useEffect, useRef } from "react"
 import Snap from "lenis/snap"
 import { useProjects } from "../../hooks/useProjects"
+import { ProjectActionLinks } from "../common/ProjectActionLinks"
 import Glass from "../ui/glass"
 import TextRoll from "../ui/text-roll"
 
@@ -247,10 +248,10 @@ function ProjectPanel({
           {/* Glass info panel */}
 
           <div
-            className={`relative z-20 lg:absolute lg:bottom-[12%] lg:w-[40%] ${sideText}`}
+            className={`relative z-20 lg:absolute lg:bottom-[10%] lg:w-[40%] ${sideText}`}
           >
             <div
-              className={`group/info relative overflow-hidden rounded-[2rem] border ${theme.border} bg-white/4 p-6 ${theme.shadow} backdrop-blur-xl transition-all duration-500 md:p-8 lg:max-h-[56dvh]`}
+              className={`group/info relative overflow-hidden rounded-[2rem] border ${theme.border} bg-white/4 p-6 ${theme.shadow} backdrop-blur-xl transition-all duration-500 md:p-8 lg:max-h-[62dvh]`}
             >
               <Glass rounded="rounded-[2rem]" />
 
@@ -259,11 +260,11 @@ function ProjectPanel({
                 className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full ${theme.orb} blur-2xl transition-opacity duration-500 group-hover/info:opacity-100 opacity-50 z-0`}
               />
 
-              <div className="relative z-10 flex flex-col gap-6">
+              <div className="relative z-10 flex flex-col gap-4 md:gap-5">
                 {/* Description */}
 
                 {project.description && (
-                  <p className="text-sm leading-relaxed text-white/60 lg:line-clamp-5">
+                  <p className="text-sm leading-relaxed text-white/60 lg:line-clamp-4">
                     {project.description}
                   </p>
                 )}
@@ -271,7 +272,7 @@ function ProjectPanel({
                 {/* Features */}
 
                 {features.length > 0 && (
-                  <ul className="space-y-2.5 border-t border-white/10 pt-5">
+                  <ul className="space-y-2 border-t border-white/10 pt-4">
                     {features.map((feature, i) => (
                       <li
                         key={i}
@@ -297,7 +298,7 @@ function ProjectPanel({
                 {/* Tech stack */}
 
                 {techStack.length > 0 && (
-                  <div className="flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                  <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
                     {techStack.map((tech, i) => (
                       <span
                         key={i}
@@ -308,6 +309,19 @@ function ProjectPanel({
                     ))}
                   </div>
                 )}
+
+                {/* Direct Demo & Source actions */}
+                <ProjectActionLinks
+                  title={project.title}
+                  demoUrl={project.demoUrl}
+                  githubUrl={project.githubUrl}
+                  size="md"
+                  className={
+                    project.description || features.length > 0 || techStack.length > 0
+                      ? "border-t border-white/10 pt-4"
+                      : undefined
+                  }
+                />
               </div>
             </div>
           </div>
