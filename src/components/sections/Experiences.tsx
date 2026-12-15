@@ -209,8 +209,31 @@ useEffect(() => {
                 </div>
 
                 {/* STICKY STAGE */}
-                <div className="sticky top-0 flex h-dvh w-full flex-col justify-between overflow-hidden pt-[var(--section-header-top)] pb-6 sm:pb-10 lg:pb-10">
-                    <Container className="relative z-10 my-auto">
+                <div className="sticky top-0 flex h-dvh w-full flex-col overflow-hidden">
+                    {/* Top navbar clearance grid band (matching Hero row 1) */}
+                    <div
+                        aria-hidden="true"
+                        className="relative z-10 flex h-[76px] shrink-0 items-end border-b border-white/[0.06] px-6 pb-2 lg:h-[80px]"
+                    >
+                        <div className="flex w-full items-center justify-between font-mono text-[9px] uppercase tracking-[0.26em] text-white/20">
+                            <span>EXPERIENCE // TIMELINE</span>
+                            <span>STACK STAGE</span>
+                        </div>
+                    </div>
+
+                    {/* Main Sticky Workspace below navbar rail */}
+                    <div className="relative flex flex-1 items-center overflow-hidden py-6 sm:py-8">
+                        {/* Full-height 2:3 vertical grid divider matching side rails */}
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-0 hidden lg:block"
+                        >
+                            <Container className="grid h-full grid-cols-5 lg:max-w-none">
+                                <div className="col-span-2 h-full border-r border-white/[0.06]" />
+                            </Container>
+                        </div>
+
+                        <Container className="relative z-10 lg:max-w-none">
                             {/* MOBILE / TABLET TABS (< lg) */}
 
                             <div className="relative mb-6 lg:hidden">
@@ -272,13 +295,13 @@ useEffect(() => {
                             </div>
                             </div>
 
-                            <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-5 lg:gap-8 xl:gap-12 2xl:gap-16">
+                            <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-5 lg:gap-0">
                                 {/* LEFT — desktop experience list */}
                                 <div
     role="tablist"
     aria-label="Experiences list"
     aria-orientation="vertical"
-    className="hidden flex-col justify-center lg:col-span-2 lg:flex"
+    className="hidden flex-col justify-center lg:col-span-2 lg:flex lg:-ml-[var(--section-px)]"
 >
     {experiences.map((experience, index) => {
         const active = experience.id === activeId;
@@ -292,7 +315,7 @@ useEffect(() => {
                 aria-label={`Experience ${index + 1}: ${experience.role} at ${experience.company}`}
                 tabIndex={active ? 0 : -1}
                 onClick={() => scrollToExperience(index)}
-                className="group relative flex w-full items-center border-t border-white/[0.06] py-4 text-left transition-colors duration-300 last:border-b focus:outline-none"
+                className="group relative flex w-full items-center border-t border-white/[0.06] py-4 text-left transition-colors duration-300 last:border-b focus:outline-none lg:pl-[var(--section-px)] lg:pr-8 xl:pr-12 2xl:pr-16"
             >
                 <div className="flex w-full items-center gap-6">
                     {/* Active indicator */}
@@ -367,9 +390,9 @@ useEffect(() => {
 
 
                                 {/* RIGHT — scroll-driven card stack */}
-                                <div className="lg:col-span-3">
+                                <div className="lg:col-span-3 lg:pl-8 xl:pl-12 2xl:pl-16">
                                     <div className="relative w-full pt-9 sm:pt-10">
-                                        <div className="relative h-[450px] w-full sm:h-[480px] lg:h-[clamp(440px,54dvh,540px)]">
+                                        <div className="relative h-[450px] w-full sm:h-[480px] lg:h-[clamp(440px,54dvh,540px)] flex justify-center">
                                             {experiences.map((experience, index) => (
                                                 <StackCard
                                                     key={experience.id}
@@ -384,7 +407,8 @@ useEffect(() => {
                                     </div>
                                 </div>
                             </div>
-                    </Container>
+                        </Container>
+                    </div>
                 </div>
             </div>
                 </div>

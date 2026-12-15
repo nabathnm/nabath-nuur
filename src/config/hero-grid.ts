@@ -356,40 +356,43 @@ export function getStickerPlacement(
   }
 }
 
-/** Ensures all stickers live in visible cells when resizing between desktop and tablet */
+/** Ensures all stickers live in unique, visible cells for the current breakpoint */
 export function normalizeAssignmentsForBreakpoint(
   assignments: Record<StickerId, HeroCellId>,
   breakpoint: GridBreakpoint
 ): Record<StickerId, HeroCellId> {
-  if (breakpoint !== "tablet") return assignments
-
-  const visibleTabletIds = new Set<HeroCellId>(
-    HERO_GRID_CELLS.filter((c) => c.tabletVisible).map((c) => c.id)
-  )
+  const validCells =
+    breakpoint === "tablet"
+      ? HERO_GRID_CELLS.filter((c) => c.tabletVisible)
+      : HERO_GRID_CELLS
+  const validIds = new Set<HeroCellId>(validCells.map((c) => c.id))
   const used = new Set<HeroCellId>()
   const next = { ...assignments }
+  const unassigned: HeroStickerConfig[] = []
 
-  // Preserve valid visible slots first
+  // Pass 1: Keep each sticker that already occupies a unique, valid cell
   for (const sticker of HERO_STICKERS) {
-    const current = next[sticker.id]
-    if (visibleTabletIds.has(current) && !used.has(current)) {
+    const current = assignments[sticker.id]
+    if (validIds.has(current) && !used.has(current)) {
       used.add(current)
+      next[sticker.id] = current
     } else {
-      next[sticker.id] = sticker.defaultCellId
+      unassigned.push(sticker)
     }
   }
 
-  // Resolve any remaining invalid or colliding assignments
-  for (const sticker of HERO_STICKERS) {
-    const current = assignments[sticker.id]
-    if (visibleTabletIds.has(current) && current === next[sticker.id]) continue
+  // Pass 2: Place remaining stickers into their default cell if free, else first open cell
+  for (const sticker of unassigned) {
+    if (validIds.has(sticker.defaultCellId) && !used.has(sticker.defaultCellId)) {
+      used.add(sticker.defaultCellId)
+      next[sticker.id] = sticker.defaultCellId
+      continue
+    }
 
-    const openCell = HERO_GRID_CELLS.find(
-      (c) => c.tabletVisible && !used.has(c.id)
-    )
+    const openCell = validCells.find((c) => !used.has(c.id))
     if (openCell) {
-      next[sticker.id] = openCell.id
       used.add(openCell.id)
+      next[sticker.id] = openCell.id
     }
   }
 

@@ -18,18 +18,28 @@ import {
 } from "@/config/hero-grid"
 import { cn } from "@/lib/utils"
 import {
+  animate,
   m,
   useInView,
   useMotionValue,
   useReducedMotion,
   type MotionValue,
 } from "framer-motion"
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import type { StickerInfo } from "./TerminalModal"
 
 const HAIRLINE_CELL = "shadow-[inset_-1px_-1px_0_0_rgba(255,255,255,0.06)]"
 const DRAG_THRESHOLD_PX = 6
 const NAVBAR_CLEARANCE_PX = 76
+const SNAP_SPRING = { type: "spring" as const, stiffness: 360, damping: 28, mass: 0.85 }
 
 const STICKER_BY_ID = new Map<StickerId, HeroStickerConfig>(
   HERO_STICKERS.map((sticker) => [sticker.id, sticker])
@@ -75,8 +85,9 @@ interface DraggableStickerNodeProps {
   isDragging: boolean
   isInView: boolean
   prefersReducedMotion: boolean
-  dragX?: MotionValue<number>
-  dragY?: MotionValue<number>
+  offsetX: MotionValue<number>
+  offsetY: MotionValue<number>
+  buttonRef?: (node: HTMLButtonElement | null) => void
   onPointerDown?: (e: React.PointerEvent<HTMLButtonElement>) => void
   onSelect: (info: StickerInfo) => void
 }
@@ -88,8 +99,9 @@ function DraggableStickerNode({
   isDragging,
   isInView,
   prefersReducedMotion,
-  dragX,
-  dragY,
+  offsetX,
+  offsetY,
+  buttonRef,
   onPointerDown,
   onSelect,
 }: DraggableStickerNodeProps) {
@@ -97,20 +109,14 @@ function DraggableStickerNode({
 
   return (
     <m.div
-      layoutId={`hero-sticker-${sticker.id}`}
-      layout={!prefersReducedMotion && !isDragging ? "position" : false}
-      transition={
-        prefersReducedMotion
-          ? { duration: 0 }
-          : { type: "spring", stiffness: 360, damping: 28, mass: 0.85 }
-      }
-      style={isDragging && dragX && dragY ? { x: dragX, y: dragY } : undefined}
+      style={{ x: offsetX, y: offsetY }}
       className={cn(
         "relative select-none will-change-transform",
         isDragging ? "z-50" : "z-20"
       )}
     >
       <m.button
+        ref={buttonRef}
         type="button"
         onPointerDown={onPointerDown}
         onKeyDown={(e) => {
@@ -237,8 +243,42 @@ export default function HeroModularGrid({
 
   const hoveredCellRef = useRef<HeroCellId | null>(null)
   const dragCleanupRef = useRef<(() => void) | null>(null)
+  const stickerButtonRefs = useRef<Map<StickerId, HTMLElement>>(new Map())
+  const pendingFlipRectsRef = useRef<Map<StickerId, DOMRect>>(new Map())
+
   const dragX = useMotionValue(0)
   const dragY = useMotionValue(0)
+
+  // Dedicated snap MotionValues per sticker so swaps never conflict with layoutId
+  const ubX = useMotionValue(0)
+  const ubY = useMotionValue(0)
+  const laptopX = useMotionValue(0)
+  const laptopY = useMotionValue(0)
+  const cvX = useMotionValue(0)
+  const cvY = useMotionValue(0)
+  const catX = useMotionValue(0)
+  const catY = useMotionValue(0)
+
+  const snapMotionById = useMemo<
+    Record<StickerId, { x: MotionValue<number>; y: MotionValue<number> }>
+  >(
+    () => ({
+      ub: { x: ubX, y: ubY },
+      laptop: { x: laptopX, y: laptopY },
+      cv: { x: cvX, y: cvY },
+      cat: { x: catX, y: catY },
+    }),
+    [ubX, ubY, laptopX, laptopY, cvX, cvY, catX, catY]
+  )
+
+  const registerStickerButton = useCallback(
+    (id: StickerId) => (node: HTMLButtonElement | null) => {
+      if (node) {
+        stickerButtonRefs.current.set(id, node)
+      }
+    },
+    []
+  )
 
   const effectiveAssignments = useMemo(
     () => normalizeAssignmentsForBreakpoint(assignments, breakpoint),
@@ -248,7 +288,15 @@ export default function HeroModularGrid({
   const cellOccupantMap = useMemo(() => {
     const map = new Map<HeroCellId, StickerId>()
     for (const sticker of HERO_STICKERS) {
-      map.set(effectiveAssignments[sticker.id], sticker.id)
+      const preferred = effectiveAssignments[sticker.id]
+      if (!map.has(preferred)) {
+        map.set(preferred, sticker.id)
+      } else {
+        const fallbackCell = HERO_GRID_CELLS.find((c) => !map.has(c.id))
+        if (fallbackCell) {
+          map.set(fallbackCell.id, sticker.id)
+        }
+      }
     }
     return map
   }, [effectiveAssignments])
@@ -286,9 +334,17 @@ export default function HeroModularGrid({
 
       e.preventDefault()
 
+      const pointerTarget = e.currentTarget
+      const pointerId = e.pointerId
+      try {
+        pointerTarget.setPointerCapture(pointerId)
+      } catch {
+        // Ignore if pointer capture is unavailable on synthetic events
+      }
+
       const startClientX = e.clientX
       const startClientY = e.clientY
-      const buttonRect = e.currentTarget.getBoundingClientRect()
+      const buttonRect = pointerTarget.getBoundingClientRect()
       const initialGridRect = gridEl.getBoundingClientRect()
 
       const originLeft = buttonRect.left - initialGridRect.left
@@ -299,6 +355,13 @@ export default function HeroModularGrid({
       let isActivelyDragging = false
 
       const cleanup = () => {
+        try {
+          if (pointerTarget.hasPointerCapture(pointerId)) {
+            pointerTarget.releasePointerCapture(pointerId)
+          }
+        } catch {
+          // Ignore if already released or unmounted
+        }
         window.removeEventListener("pointermove", handlePointerMove)
         window.removeEventListener("pointerup", handlePointerUp)
         window.removeEventListener("pointercancel", handlePointerCancel)
@@ -367,6 +430,14 @@ export default function HeroModularGrid({
 
         const targetCell = commitDrop ? hoveredCellRef.current : null
 
+        // Snapshot all sticker screen rects before committing state for smooth FLIP snap
+        const snapshot = new Map<StickerId, DOMRect>()
+        for (const item of HERO_STICKERS) {
+          const el = stickerButtonRefs.current.get(item.id)
+          if (el) snapshot.set(item.id, el.getBoundingClientRect())
+        }
+        pendingFlipRectsRef.current = snapshot
+
         hoveredCellRef.current = null
         setHoveredCellId(null)
         setDragSession(null)
@@ -395,6 +466,31 @@ export default function HeroModularGrid({
   const activeDragSticker = dragSession
     ? STICKER_BY_ID.get(dragSession.stickerId) ?? null
     : null
+
+  // Animate moved/swapped stickers from their previous viewport centers into new grid cells
+  useLayoutEffect(() => {
+    if (dragSession !== null) return
+    const oldRects = pendingFlipRectsRef.current
+    if (oldRects.size === 0) return
+    pendingFlipRectsRef.current = new Map()
+
+    if (prefersReducedMotion) return
+
+    for (const [id, oldRect] of oldRects) {
+      const newEl = stickerButtonRefs.current.get(id)
+      if (!newEl) continue
+      const newRect = newEl.getBoundingClientRect()
+      const dx = oldRect.left + oldRect.width / 2 - (newRect.left + newRect.width / 2)
+      const dy = oldRect.top + oldRect.height / 2 - (newRect.top + newRect.height / 2)
+      if (Math.hypot(dx, dy) > 1) {
+        const mv = snapMotionById[id]
+        mv.x.set(dx)
+        mv.y.set(dy)
+        animate(mv.x, 0, SNAP_SPRING)
+        animate(mv.y, 0, SNAP_SPRING)
+      }
+    }
+  }, [effectiveAssignments, dragSession, prefersReducedMotion, snapMotionById])
 
   return (
     <div
@@ -464,7 +560,7 @@ export default function HeroModularGrid({
             data-grid-cell={cell.id}
             data-drop-active={isDropTarget ? "true" : "false"}
             className={cn(
-              "relative flex min-h-[116px] items-center justify-center p-3 transition-[background-color,box-shadow] duration-200",
+              "relative flex min-h-[116px] items-center justify-center p-3 transition-[background-color,box-shadow] duration-200 hover:z-30",
               HAIRLINE_CELL,
               cell.gridClassName,
               dragSession &&
@@ -497,12 +593,16 @@ export default function HeroModularGrid({
             {/* Resting / Snapped Sticker */}
             {sticker && placement && !isBeingDragged && (
               <DraggableStickerNode
+                key={sticker.id}
                 sticker={sticker}
                 placement={placement}
                 isSelected={selectedStickerId === sticker.info.id}
                 isDragging={false}
                 isInView={isInView}
                 prefersReducedMotion={prefersReducedMotion}
+                offsetX={snapMotionById[sticker.id].x}
+                offsetY={snapMotionById[sticker.id].y}
+                buttonRef={registerStickerButton(sticker.id)}
                 onPointerDown={(e) => startPointerGesture(e, sticker, placement)}
                 onSelect={onSelectSticker}
               />
@@ -524,6 +624,7 @@ export default function HeroModularGrid({
           }}
         >
           <DraggableStickerNode
+            key={`drag-${activeDragSticker.id}`}
             sticker={activeDragSticker}
             placement={getStickerPlacement(
               activeDragSticker,
@@ -534,8 +635,9 @@ export default function HeroModularGrid({
             isDragging={true}
             isInView={isInView}
             prefersReducedMotion={prefersReducedMotion}
-            dragX={dragX}
-            dragY={dragY}
+            offsetX={dragX}
+            offsetY={dragY}
+            buttonRef={registerStickerButton(activeDragSticker.id)}
             onSelect={onSelectSticker}
           />
         </div>
