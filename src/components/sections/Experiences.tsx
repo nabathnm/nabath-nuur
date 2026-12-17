@@ -241,15 +241,11 @@ useEffect(() => {
                             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-                            {/* Fade kiri & kanan */}
-                            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#0b0d12] to-transparent" />
-                            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#0b0d12] to-transparent" />
-
                             <div
                                 ref={tabsRef}
                                 role="tablist"
                                 aria-label="Experiences navigation tabs"
-                                className="no-scrollbar flex items-center gap-1 overflow-x-auto scroll-smooth px-4 py-2.5"
+                                className="no-scrollbar flex items-center gap-1 overflow-x-auto scroll-smooth px-4 py-2.5 justify-center"
                             >
                                 {experiences.map((experience, index) => {
                                 const active = experience.id === activeId;
@@ -283,12 +279,6 @@ useEffect(() => {
 
                                     <span>{experience.company}</span>
 
-                                    {/* Indikator garis bawah */}
-                                    <span
-                                        className={`absolute inset-x-3.5 -bottom-0.5 h-px origin-center bg-[#88C0D0] transition-transform duration-300 ease-out ${
-                                        active ? "scale-x-100" : "scale-x-0"
-                                        }`}
-                                    />
                                     </button>
                                 );
                                 })}
@@ -390,7 +380,7 @@ useEffect(() => {
 
 
                                 {/* RIGHT — scroll-driven card stack */}
-                                <div className="lg:col-span-3 lg:pl-8 xl:pl-12 2xl:pl-16">
+                                <div className="lg:col-span-3 lg:pl-8 xl:pl-12 2xl:pl-44 2xl:pb-20">
                                     <div className="relative w-full pt-9 sm:pt-10">
                                         <div className="relative h-[450px] w-full sm:h-[480px] lg:h-[clamp(440px,54dvh,540px)] flex justify-center">
                                             {experiences.map((experience, index) => (

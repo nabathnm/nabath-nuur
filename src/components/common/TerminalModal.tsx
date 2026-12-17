@@ -192,7 +192,7 @@ export default function TerminalModal({
         <div className="relative z-10 flex items-center gap-2 text-white/80 text-xs">
           <Terminal className="h-3.5 w-3.5 text-[#88C0D0]" />
           <span className="font-mono text-[11px] sm:text-xs tracking-tight">
-            nabath@cosmic-os: ~/{activeInfo.id}
+            nabath@wafer-os: ~/{activeInfo.id}
           </span>
         </div>
 

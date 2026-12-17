@@ -69,7 +69,7 @@ export function StackCard({
                 zIndex: config.zIndex,
                 // Glow hanya muncul pada card aktif agar tidak menumpuk pada card di belakangnya.
                 boxShadow: isActive
-                    ? "0 24px 55px rgba(0, 0, 0, 0.5), 0 0 32px rgba(136, 192, 208, 0.14)"
+                    ? "0 24px 55px rgba(0, 0, 0, 0.1), 0 0 32px rgba(136, 192, 208, 0.1)"
                     : "none",
             }}
             aria-hidden={!isActive}
